@@ -36,6 +36,13 @@ import {
   SiServerless,
   SiBrevo,
   SiFormspree,
+  SiVitest,
+  SiPytest,
+  SiEslint,
+  SiGithubactions,
+  SiRuff,
+  SiModal,
+  SiWebauthn,
 } from 'react-icons/si'
 import { FaAws } from 'react-icons/fa6'
 
@@ -76,6 +83,13 @@ const ICON_RULES = [
   [/serverless framework/i, SiServerless],
   [/brevo/i, SiBrevo],
   [/formspree/i, SiFormspree],
+  [/vitest/i, SiVitest],
+  [/pytest/i, SiPytest],
+  [/eslint/i, SiEslint],
+  [/github actions/i, SiGithubactions],
+  [/\bruff\b/i, SiRuff],
+  [/^modal\b/i, SiModal],
+  [/webauthn/i, SiWebauthn],
 ]
 
 export function getSkillIcon(label) {

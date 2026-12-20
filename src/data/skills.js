@@ -1,34 +1,14 @@
 // Pulled directly from the stacks used across shipped projects — no
 // proficiency scores or invented tools. See BUILD_SPEC.md §4.1 (C) and §4.4.
 
-export const capabilities = [
+// One shared data source for the home "Capabilities" strip and About "Technical
+// capabilities". Groups in order: Frontend, Backend, Mobile, Data & AI, Payments & Comms,
+// Testing & Quality. Each group has a short `items` list (home) and a fuller `detail` list (About).
+export const skillGroups = [
   {
     label: 'Frontend',
     items: ['React', 'Next.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'TanStack Query'],
-  },
-  {
-    label: 'Mobile',
-    items: ['React Native', 'Expo', 'Flutter', 'Dart'],
-  },
-  {
-    label: 'Backend',
-    items: ['Node.js', 'Express', 'FastAPI', 'Python'],
-  },
-  {
-    label: 'Data & AI',
-    items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Neo4j AuraDB', 'Redis', 'Amazon Bedrock', 'scikit-learn'],
-  },
-  {
-    label: 'Cloud & Infra',
-    items: ['AWS Lambda', 'API Gateway', 'Kinesis', 'EventBridge', 'DigitalOcean', 'Supabase'],
-  },
-]
-
-// More granular version for /about — same categories, full detail.
-export const technicalCapabilities = [
-  {
-    label: 'Frontend',
-    items: [
+    detail: [
       'React (18/19)',
       'Next.js',
       'TypeScript',
@@ -45,16 +25,29 @@ export const technicalCapabilities = [
     ],
   },
   {
-    label: 'Mobile',
-    items: ['React Native', 'Expo', 'React Navigation', 'Flutter', 'Dart'],
+    label: 'Backend',
+    items: ['Node.js', 'Express', 'FastAPI', 'Python', 'Alembic', 'WebAuthn'],
+    detail: [
+      'Node.js',
+      'Express',
+      'FastAPI (Python)',
+      'Python',
+      'SQLAlchemy',
+      'Alembic',
+      'Pydantic',
+      'WebAuthn',
+      'REST API design',
+    ],
   },
   {
-    label: 'Backend',
-    items: ['Node.js', 'Express', 'FastAPI (Python)', 'Python', 'SQLAlchemy', 'Pydantic', 'REST API design'],
+    label: 'Mobile',
+    items: ['React Native', 'Expo', 'Flutter', 'Dart'],
+    detail: ['React Native', 'Expo', 'React Navigation', 'Flutter', 'Dart'],
   },
   {
     label: 'Data & AI',
-    items: [
+    items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Neo4j AuraDB', 'Redis', 'Amazon Bedrock', 'scikit-learn', 'Modal', 'N-ATLAS speech models'],
+    detail: [
       'PostgreSQL',
       'MongoDB',
       'DynamoDB',
@@ -64,11 +57,24 @@ export const technicalCapabilities = [
       'Groq LLM API',
       'scikit-learn (Isolation Forest)',
       'Celery (async workers)',
+      'Modal (model serving)',
+      'N-ATLAS speech models',
     ],
   },
   {
+    label: 'Payments & Comms',
+    items: ['Flutterwave', 'Paystack', 'Nomba', 'Squad', 'Brevo', 'Formspree'],
+    detail: ['Flutterwave', 'Paystack', 'Nomba', 'Squad', 'Brevo', 'Formspree'],
+  },
+  {
+    label: 'Testing & Quality',
+    items: ['Playwright', 'Vitest', 'Pytest', 'axe accessibility checks', 'GitHub Actions CI', 'ESLint', 'Ruff', 'mypy'],
+    detail: ['Playwright', 'Vitest', 'Pytest', 'axe accessibility checks', 'GitHub Actions CI', 'ESLint', 'Ruff', 'mypy'],
+  },
+  {
     label: 'Cloud & Infra',
-    items: [
+    items: ['AWS Lambda', 'API Gateway', 'Kinesis', 'EventBridge', 'DigitalOcean', 'Supabase'],
+    detail: [
       'AWS Lambda',
       'API Gateway (HTTP + WebSocket)',
       'Kinesis',
@@ -82,8 +88,7 @@ export const technicalCapabilities = [
       'Supabase',
     ],
   },
-  {
-    label: 'Payments & Comms',
-    items: ['Nomba', 'Squad', 'Brevo', 'Formspree'],
-  },
 ]
+
+export const capabilities = skillGroups.map((g) => ({ label: g.label, items: g.items }))
+export const technicalCapabilities = skillGroups.map((g) => ({ label: g.label, items: g.detail }))

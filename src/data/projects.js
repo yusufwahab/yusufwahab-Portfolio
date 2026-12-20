@@ -2,27 +2,53 @@
 // gaps (e.g. missing screenshots, missing GitHub links) are left empty
 // rather than fabricated. See BUILD_SPEC.md §6 and §7.
 
-import classenceCover from '../assets/projects/classence/cover.png'
-import agronovaCover from '../assets/projects/agronova/cover.png'
-import classencePrepCover from '../assets/projects/classence-prep/cover.png'
-import trustBridgeCover from '../assets/projects/trustbridge/cover.png'
-import linearCover from '../assets/projects/linear-recreation/cover.png'
-import weatherCover from '../assets/projects/weather-app/cover.png'
-import weatherGallery2 from '../assets/projects/weather-app/gallery-2.png'
-import weatherGallery3 from '../assets/projects/weather-app/gallery-3.png'
-import traxsCover from '../assets/projects/traxs/cover.png'
-import veraCover from '../assets/projects/vera/cover.png'
-import voiceiqCover from '../assets/projects/voiceiq/cover.png'
-import personaCover from '../assets/projects/persona/cover.png'
-import swiftSettleCover from '../assets/projects/swift-settle/cover.png'
-import rentstackCover from '../assets/projects/rentstack/cover.png'
+import classenceCover from '../assets/projects/classence/cover.webp'
+import avenzaCover from '../assets/projects/avenza/cover.webp'
+import avenzaPitch1 from '../assets/projects/avenza/pitch-1.webp'
+import avenzaPitch2 from '../assets/projects/avenza/pitch-2.webp'
+import betaCover from '../assets/projects/beta/cover.webp'
+import kampusCover from '../assets/projects/kampus-trade/cover.webp'
+import voxcareCover from '../assets/projects/voxcare/cover.webp'
+import resultcrestCover from '../assets/projects/resultcrest/cover.webp'
+import cluequestCover from '../assets/projects/cluequest/cover.webp'
+import soilguardCover from '../assets/projects/soilguard/cover.webp'
+import resultcrestLogo from '../assets/logos/resultcrest-on-light.webp'
+import cluequestLogo from '../assets/logos/cluequest.webp'
+import agronovaCover from '../assets/projects/agronova/cover.webp'
+import trustBridgeCover from '../assets/projects/trustbridge/cover.webp'
+import linearCover from '../assets/projects/linear-recreation/cover.webp'
+import weatherCover from '../assets/projects/weather-app/cover.webp'
+import weatherGallery2 from '../assets/projects/weather-app/gallery-2.webp'
+import weatherGallery3 from '../assets/projects/weather-app/gallery-3.webp'
+import traxsCover from '../assets/projects/traxs/cover.webp'
+import veraCover from '../assets/projects/vera/cover.webp'
+import voiceiqCover from '../assets/projects/voiceiq/cover.webp'
+import personaCover from '../assets/projects/persona/cover.webp'
+import swiftSettleCover from '../assets/projects/swift-settle/cover.webp'
+import rentstackCover from '../assets/projects/rentstack/cover.webp'
 
+// Category filters. The 'Mobile' capability filter is appended automatically
+// once any project carries the 'Mobile' capability chip (see FILTERS below).
 export const CATEGORIES = ['All', 'Realtime & Data', 'AI & ML', 'Fintech Infra', 'Web Platforms']
 
-// ── The six flagship products (home "systems board") ──────────────
-const newProjects = [
+// Capability chips shown on cards and detail pages.
+export const CAPABILITIES = ['AI', 'Frontend', 'Backend', 'Mobile']
+
+const img = (src, alt, width, height) => ({ src, alt, width, height })
+const logoResultcrest = { src: resultcrestLogo, width: 900, height: 450 }
+const logoCluequest = { src: cluequestLogo, width: 512, height: 512 }
+
+// Shared logo for Yabvil, shown on a white chip (not recoloured).
+// TODO(owner): Mobile slot: add a featured mobile project here (GafGas, the
+// Mastermind Network app, or another) with capabilities: ['Mobile', ...] and a
+// link or screenshots. Until then the Mobile filter stays hidden.
+
+
+// ── Flagship products (the first six in `order` feature on the home page) ──
+const flagshipProjects = [
   {
     slug: 'traxs',
+    capabilities: ['Frontend', 'Backend'],
     name: 'Traxs',
     tagline: 'Lagos urban mobility intelligence dashboard',
     oneLiner: 'Realtime bus network visualization, route analytics, and USSD-based driver simulation.',
@@ -30,7 +56,6 @@ const newProjects = [
       "Traxs is a realtime intelligence dashboard for Lagos's urban bus network. It visualizes live vehicle positions and route performance on a map, streams passenger and mobility events through a serverless pipeline, and lets operators ask natural-language questions that are answered against live data. A USSD-based driver simulation models how drivers without smartphones can still feed the system.",
     liveUrl: 'https://traxs-three.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/Traxs',
-    featured: true,
     status: 'Live',
     categories: ['Realtime & Data'],
     stackTags: ['React 19', 'Vite', 'Zustand v5', 'react-leaflet', 'WebSocket', 'AWS Lambda', 'DynamoDB', 'Bedrock'],
@@ -75,6 +100,10 @@ const newProjects = [
   },
   {
     slug: 'vera',
+    capabilities: ['AI', 'Frontend', 'Backend'],
+    whyItMatters: 'Fraud detection with consequences executed through real payment infrastructure.',
+    // TODO(owner): confirm the Thrive-In-Tech project was VERA
+    awards: ['3rd Place and Digital Identity & Trust Excellence Award, Thrive-In-Tech 6.0 (Team Veltrix)'],
     name: 'VERA',
     tagline: 'AI-powered financial trust verification platform',
     oneLiner: 'Fraud-ring detection and entity trust scoring via network analysis, with consequences executed through real payment infra.',
@@ -82,7 +111,6 @@ const newProjects = [
       "VERA is a financial trust verification platform that scores the trustworthiness of financial entities. It combines graph analysis over a network of transactions and relationships with anomaly detection to surface fraud rings, then acts on those findings: financial consequences are executed through Squad's payment infrastructure rather than just flagged in a report.",
     liveUrl: 'https://vera-delta-seven.vercel.app/',
     githubUrl: 'https://github.com/Techdee1/VERA',
-    featured: true,
     status: 'Live',
     categories: ['AI & ML', 'Fintech Infra'],
     stackTags: ['React 18', 'Vite', 'TanStack Query', 'D3.js', 'FastAPI', 'PostgreSQL', 'Neo4j AuraDB', 'Redis'],
@@ -123,6 +151,7 @@ is_flagged = model.predict(entity_features) == -1`,
   },
   {
     slug: 'voiceiq',
+    capabilities: [], // TODO(owner): confirm stack
     name: 'VoiceIQ',
     tagline: 'AI-powered churn intelligence platform',
     oneLiner: 'Turns realtime voice/WhatsApp/SMS conversations into explainable churn-risk signals with next-best-actions.',
@@ -130,7 +159,6 @@ is_flagged = model.predict(entity_features) == -1`,
       'VoiceIQ turns realtime voice, WhatsApp, and SMS conversations into explainable churn-risk signals for call center agents, pairing each signal with a next-best-action recommendation rather than a black-box score. It was built for the AI4Telco Hackathon during Microsoft AI Skills Week Lagos 2026.',
     liveUrl: 'https://voice-iq-brown.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/VoiceIQ',
-    featured: true,
     status: 'Live',
     categories: ['AI & ML'],
     stackTags: ['React', 'JavaScript', 'Python', 'FastAPI'],
@@ -149,6 +177,7 @@ is_flagged = model.predict(entity_features) == -1`,
   },
   {
     slug: 'persona',
+    capabilities: ['AI', 'Frontend', 'Backend'],
     name: 'PERSONA',
     tagline: 'User modeling and recommendation system',
     oneLiner: 'Builds a structured psychological profile from review history to power review simulation and agentic recommendation.',
@@ -156,7 +185,6 @@ is_flagged = model.predict(entity_features) == -1`,
       "PERSONA builds a structured psychological profile of a user from their review history, then uses that profile to power two things: review simulation, a predicted rating, a reasoning trace, and a generated review written in the user's own voice; and agentic recommendation, ranked items with per-item explanations and a full agent step trace. It was built for the DSN × Bluechip Tech LLM Agent Challenge at the Data & AI Summit Hackathon 3.0.",
     liveUrl: 'https://persona-eight-flax.vercel.app/',
     githubUrl: 'https://github.com/Techdee1/Persona',
-    featured: true,
     status: 'Live',
     categories: ['AI & ML'],
     stackTags: ['React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI'],
@@ -176,6 +204,7 @@ is_flagged = model.predict(entity_features) == -1`,
   },
   {
     slug: 'swift-settle',
+    capabilities: ['Frontend', 'Backend'],
     name: 'Swift Settle',
     tagline: 'Financial identity platform for gig workers',
     oneLiner: 'Realtime earnings tracking, instant settlement, and behavior-driven credit scoring on Nomba’s payment rails.',
@@ -183,7 +212,6 @@ is_flagged = model.predict(entity_features) == -1`,
       "Swift Settle is a financial identity platform for gig workers, built on Nomba's payment rails. It tracks earnings in realtime, settles funds instantly to a bank account, derives a behavior-driven credit score that can auto-approve micro-loans, and gives workers a way to request payouts with a lightweight admin approval flow on the other end.",
     liveUrl: 'https://swift-settle.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/SwiftSettle',
-    featured: true,
     status: 'Live',
     categories: ['Fintech Infra'],
     stackTags: ['React 19', 'Vite', 'React Router 7', 'Recharts', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Nomba'],
@@ -206,6 +234,7 @@ is_flagged = model.predict(entity_features) == -1`,
   },
   {
     slug: 'rentstack',
+    capabilities: ['Frontend', 'Backend'],
     name: 'RentStack',
     tagline: 'Virtual-account-powered rent collection platform',
     oneLiner: 'Every tenant gets a dedicated bank account; transfers auto-reconcile against tenant and cycle.',
@@ -213,7 +242,6 @@ is_flagged = model.predict(entity_features) == -1`,
       "RentStack is a rent collection platform for Nigerian landlords, built on Nomba's payment infrastructure. Every tenant is issued a dedicated virtual bank account number; incoming transfers auto-reconcile against the correct tenant and payment cycle, replacing a landlord's WhatsApp thread of bank alerts with a single dashboard.",
     liveUrl: 'https://rent-stack.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/RentStack',
-    featured: true,
     status: 'Live',
     categories: ['Fintech Infra'],
     stackTags: ['React 19', 'Vite', 'React Router 7', 'Recharts', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Nomba'],
@@ -236,36 +264,239 @@ is_flagged = model.predict(entity_features) == -1`,
   },
 ]
 
-// ── Carried over from the existing site (§7 — same template, real copy/images) ──
-const existingProjects = [
+// ── Added in the portfolio refresh ──
+const addedProjects = [
+  {
+    slug: 'avenza',
+    name: 'Avenza',
+    tagline: 'AI voice banking layer',
+    oneLiner:
+      'A voice-banking layer that banks plug into their app: speak a transfer, hear the bank-verified details back, approve with your fingerprint.',
+    whyItMatters: 'Won a Thematic Award at Next Horizon 2026 and placed 2nd runner-up at the AI Startup Challenge 2026.',
+    overview:
+      'A voice-banking layer that banks plug into their app: speak a transfer, hear the bank-verified details back, approve with your fingerprint.',
+    liveUrl: null, // No live link: do not link the hackathon sandbox URL. TODO(owner): is there a live link?
+    githubUrl: 'https://github.com/HenryTech12/Avenza',
+    status: 'In development',
+    categories: ['Fintech Infra', 'AI & ML'],
+    capabilities: ['AI', 'Backend', 'Frontend'],
+    stackTags: ['FastAPI', 'Python', 'React', 'WebAuthn', 'Flutterwave'],
+    hoverMetric: null,
+    // TODO(owner): add your own contribution to the role line.
+    role: 'Team project (Team Forte) with Fakorode Henry and Adeyemi Muiz.',
+    awards: [
+      'Thematic Award, Next Horizon 2026',
+      '2nd Runner-up, AI Startup Challenge 2026',
+      'Top 10 finalist, Access Youth Tech Forge 2026',
+    ],
+    architecture: [],
+    highlights: [
+      'Fingerprint approval with WebAuthn',
+      'A transfer state machine with duplicate-payment protection',
+      'Hash-chained audit log',
+      '415 automated tests',
+      'Bank rail through a Flutterwave v4 adapter',
+    ],
+    gallery: [
+      img(avenzaCover, 'Avenza voice-banking interface', 1600, 808),
+      img(avenzaPitch1, 'Pitching Avenza at Access Youth Tech Forge 2026', 1600, 1067),
+      img(avenzaPitch2, 'Team Forte on stage pitching Avenza at Access Youth Tech Forge 2026', 1600, 1067),
+    ],
+  },
+  {
+    slug: 'beta',
+    name: 'Beta',
+    tagline: 'Voice-first business manager',
+    oneLiner: 'A voice-first business manager for Nigerian informal traders: say a sale, confirm the draft, and it is recorded.',
+    whyItMatters: 'Tested with 10 traders in a market pilot, in Nigerian English, Yoruba, Hausa and Igbo.',
+    overview: 'A voice-first business manager for Nigerian informal traders: say a sale, confirm the draft, and it is recorded.',
+    liveUrl: 'https://beta-livid-tau.vercel.app',
+    githubUrl: 'https://github.com/yusufwahab/Beta',
+    status: 'Live',
+    categories: ['AI & ML', 'Web Platforms'],
+    capabilities: ['AI', 'Frontend', 'Backend'],
+    stackTags: ['React', 'Express', 'PostgreSQL', 'Modal', 'Playwright'],
+    hoverMetric: null,
+    role: 'Designed and built end to end.',
+    architecture: [],
+    highlights: [
+      'Speech understanding in Nigerian English, Yoruba, Hausa and Igbo using N-ATLAS models served on Modal',
+      'The trader reviews and approves every draft transaction before it saves',
+      'Screen-reader friendly interface',
+      'Tested with 10 traders in a market pilot',
+      'Playwright end-to-end tests and GitHub Actions CI',
+    ],
+    gallery: [img(betaCover, 'Beta voice-first business manager for informal traders', 1600, 816)],
+  },
+  {
+    slug: 'kampus-trade',
+    name: 'Kampus Trade',
+    tagline: 'Campus marketplace with escrow',
+    oneLiner:
+      'A campus marketplace where students buy and sell food, fashion, gadgets and services, chat with sellers, and pay with protection: money is held until the buyer confirms.',
+    whyItMatters: 'Escrow on an append-only ledger, with 19 migrations and full CI.',
+    overview:
+      'A campus marketplace where students buy and sell food, fashion, gadgets and services, chat with sellers, and pay with protection: money is held until the buyer confirms.',
+    liveUrl: 'https://kampustrade.com',
+    githubUrl: 'https://github.com/yusufwahab/campus-plug', // TODO(owner): repo is named campus-plug; consider renaming to kampus-trade
+    status: 'Live',
+    categories: ['Web Platforms', 'Fintech Infra'],
+    capabilities: ['Frontend', 'Backend'],
+    stackTags: ['Next.js', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'Playwright'],
+    hoverMetric: null,
+    role: 'Designed and built end to end.',
+    architecture: [],
+    highlights: [
+      'Next.js progressive web app with a typed API client generated from the OpenAPI spec',
+      'FastAPI backend with 19 database migrations',
+      'Escrow on an append-only ledger that stores money in integer kobo',
+      'CI on every change: ruff, mypy, pytest, migration check, dependency audit, ESLint, type check, Vitest, and Playwright end-to-end tests with axe accessibility checks at phone, tablet and desktop sizes',
+      'Payment provider connected through a Paystack adapter',
+    ],
+    gallery: [img(kampusCover, 'Kampus Trade campus marketplace', 1600, 816)],
+  },
   {
     slug: 'classence',
     name: 'Classence',
-    tagline: 'Attendance Management',
-    oneLiner: 'Full-stack attendance platform with single-tap check-ins and real-time admin tracking.',
+    tagline: 'Adaptive exam prep',
+    oneLiner:
+      'Adaptive exam prep for senior secondary school students preparing for national exams: it finds your weak topics from real past questions, teaches them with Rescue Quest, and tracks your progress topic by topic.',
+    whyItMatters: 'Live adaptive exam prep, and a semi-finalist at the DARE Nigeria Innovation Challenge.',
     overview:
-      'Classence is a full-stack attendance platform for institutions. It supports single-tap check-ins, gives administrators real-time visibility into attendance as it happens, keeps digital signature logs, and exports reports.',
-    liveUrl: 'https://classence-frontend.vercel.app',
-    githubUrl: 'https://github.com/yusufwahab/classenceFrontend',
-    featured: false,
+      'Adaptive exam prep for senior secondary school students preparing for national exams: it finds your weak topics from real past questions, teaches them with Rescue Quest, and tracks your progress topic by topic. Part of Yabvil.',
+    liveUrl: 'https://classence.yabvil.com',
+    githubUrl: null, // old repos (classenceFrontend, classence-prep) described the superseded versions; TODO(owner): add the current repo if public
     status: 'Live',
-    categories: ['Web Platforms'],
-    stackTags: ['React.js', 'Node.js', 'Express', 'Tailwind CSS'],
+    categories: ['Web Platforms', 'AI & ML'],
+    capabilities: ['Frontend', 'Backend', 'AI'],
+    stackTags: ['React', 'JavaScript', 'Tailwind CSS', 'Node.js'],
     hoverMetric: null,
+    // TODO(owner): no user numbers or payment claims until supplied.
+    role: 'Founder and technical lead.',
+    partOf: 'yabvil',
+    awards: ['Semi-finalist (top 14), Kola Adesina DARE Nigeria Innovation Challenge, NGM Conference 5.0, October 2026'],
     architecture: [
-      { layer: 'Frontend', tool: 'React.js, Tailwind CSS', purpose: 'UI layer & styling' },
-      { layer: 'Backend', tool: 'Node.js, Express', purpose: 'REST API' },
+      { layer: 'Frontend', tool: 'React, JavaScript, Tailwind CSS', purpose: 'UI layer & styling' },
+      { layer: 'Backend', tool: 'Node.js', purpose: 'API' },
     ],
     highlights: [
-      'Single-tap check-ins for attendance capture',
-      'Real-time admin tracking dashboard',
-      'Digital signature logs',
-      'Exportable attendance reports',
+      'Bayesian Knowledge Tracing estimates mastery of each topic',
+      'Rescue Quest lessons teach big topics like a tutor and check understanding',
+      'Squad Climb: revise with friends in live rooms of up to 30 players',
+      'Streak 43: a daily practice challenge',
+      'Installable web app',
+      'Covers JAMB, WAEC, NECO and Post-UTME',
     ],
-    gallery: [{ src: classenceCover, alt: 'Classence attendance management dashboard' }],
+    gallery: [img(classenceCover, 'Classence adaptive exam prep platform', 1600, 715)],
   },
   {
+    slug: 'voxcare',
+    name: 'VoxCare',
+    tagline: 'Healthcare access for Deaf and speech-impaired patients',
+    oneLiner:
+      'Healthcare access for Deaf and speech-impaired patients: tap where it hurts, pick a picture, and VoxCare says it out loud for doctors and first responders.',
+    whyItMatters: 'Top 5 at the AMSUL Ideathon.',
+    overview:
+      'Healthcare access for Deaf and speech-impaired patients: tap where it hurts, pick a picture, and VoxCare says it out loud for doctors and first responders.',
+    liveUrl: 'https://vox-care.vercel.app',
+    githubUrl: 'https://github.com/yusufwahab/VoxCare',
+    status: 'Live',
+    categories: ['AI & ML'],
+    capabilities: ['AI', 'Backend'],
+    stackTags: ['React', 'TypeScript', 'Vite'],
+    hoverMetric: null,
+    role: 'Backend and AI engineer on a five-person team.',
+    awards: ['Top 5, AMSUL Ideathon'],
+    architecture: [],
+    highlights: [
+      'A picture-based flow that needs no reading or writing',
+      'Body map for pointing to where it hurts',
+      'Spoken output for doctors and first responders',
+      'Hospital mode, and a VoxTag for emergency access',
+    ],
+    gallery: [img(voxcareCover, 'VoxCare picture-based healthcare communication app', 1600, 816)],
+  },
+  {
+    slug: 'resultcrest',
+    name: 'ResultCrest',
+    tagline: 'Report cards for Nigerian schools',
+    oneLiner: 'Report cards for Nigerian schools without the late nights: scores, totals and grades worked out for you.',
+    overview: 'Report cards for Nigerian schools without the late nights: scores, totals and grades worked out for you. Part of Yabvil.',
+    liveUrl: 'https://resultcrest.yabvil.com',
+    githubUrl: null,
+    status: 'Live',
+    categories: ['Web Platforms'],
+    capabilities: [], // TODO(owner): confirm stack, then set capability chips
+    stackTags: [], // TODO(owner): stack not supplied
+    hoverMetric: null,
+    partOf: 'yabvil',
+    logo: { ...logoResultcrest, alt: 'ResultCrest logo' },
+    architecture: [],
+    highlights: [
+      'Each school sets its own assessment parts (CA1, CA2, exam) and grade boundaries',
+      'Admins publish, teachers enter scores, students view and download PDF report cards',
+      'Teachers can paste scores or scan a mark sheet',
+      'Public school pages',
+    ],
+    gallery: [img(resultcrestCover, 'ResultCrest report card platform', 1600, 816)],
+  },
+  {
+    slug: 'cluequest',
+    name: 'ClueQuest',
+    tagline: 'Quizzes, live games and CBT exams',
+    oneLiner:
+      'Write your questions once, then run them as a practice link, a live game with a room code, or a timed CBT. Players need no app and no account.',
+    overview:
+      'Write your questions once, then run them as a practice link, a live game with a room code, or a timed CBT. Players need no app and no account. Part of Yabvil.',
+    liveUrl: 'https://quest.yabvil.com',
+    githubUrl: null,
+    status: 'Live',
+    categories: ['Web Platforms', 'Realtime & Data'],
+    capabilities: [], // TODO(owner): confirm stack, then set capability chips
+    stackTags: [], // TODO(owner): stack not supplied
+    hoverMetric: null,
+    partOf: 'yabvil',
+    logo: { ...logoCluequest, alt: 'ClueQuest logo' },
+    architecture: [],
+    highlights: [
+      'Live rooms of up to 150 players',
+      'Timed, customisable CBT exams',
+      'CBTs can be limited to invited emails',
+      'Questions can include equations and pictures',
+    ],
+    gallery: [img(cluequestCover, 'ClueQuest quiz and CBT platform', 1600, 631)],
+  },
+  {
+    slug: 'soilguard',
+    name: 'SoilGuard',
+    tagline: 'Soil sensing and AI diagnostics',
+    oneLiner:
+      'Field-deployed sensors plus AI-driven diagnostics that predict soil failure and protect Nigerian smallholder crops and buried irrigation infrastructure.',
+    overview:
+      'Field-deployed sensors plus AI-driven diagnostics that predict soil failure and protect Nigerian smallholder crops and buried irrigation infrastructure.',
+    liveUrl: 'https://soil-guard-one.vercel.app',
+    githubUrl: 'https://github.com/yusufwahab/SoilGuard',
+    status: 'Live',
+    categories: ['Realtime & Data', 'AI & ML'],
+    capabilities: [], // TODO(owner): role and confirmed capabilities
+    // Stack taken from the public repo (package.json, backend/package.json, supabase/schema.sql, esp-code/).
+    stackTags: ['React', 'Vite', 'Tailwind CSS', 'Recharts', 'Supabase', 'Node.js', 'Express', 'ESP32'],
+    hoverMetric: null,
+    architecture: [],
+    highlights: [
+      'ESP32 sensor firmware in the repo; the app logs sensor readings to Supabase',
+      'A scheduled Node.js backend analyses each crop’s recent sensor history together with weather data',
+      'AI analysis runs through a Gemini → Groq → Claude fallback chain, validated before it is written to the dashboard',
+    ],
+    gallery: [img(soilguardCover, 'SoilGuard soil monitoring dashboard', 1600, 715)],
+  },
+]
+
+// ── Carried over from the existing site ──
+const otherProjects = [
+  {
     slug: 'agronova',
+    capabilities: [], // TODO(owner): confirm stack; is this the same project as SoilGuard?
     name: 'AgroNova',
     tagline: 'AI Farm Management',
     oneLiner: 'Agricultural intelligence platform combining AI pest detection, weather forecasting, and yield analytics.',
@@ -273,7 +504,6 @@ const existingProjects = [
       'AgroNova is an agricultural intelligence platform that combines AI-driven pest detection, hyper-local weather forecasting, and yield analytics to help farmers make better decisions.',
     liveUrl: 'https://agrinova-pi.vercel.app',
     githubUrl: 'https://github.com/yusufwahab/agrinova',
-    featured: false,
     status: 'Live',
     categories: ['AI & ML', 'Web Platforms'],
     stackTags: ['React.js', 'Node.js', 'Express', 'Tailwind CSS'],
@@ -290,32 +520,8 @@ const existingProjects = [
     gallery: [{ src: agronovaCover, alt: 'AgroNova AI farm management dashboard' }],
   },
   {
-    slug: 'classence-prep',
-    name: 'Classence Prep',
-    tagline: 'EdTech AI Prep Platform',
-    oneLiner: 'Exam prep platform with interactive CBT tests and an AI companion for personalised study recommendations.',
-    overview:
-      'Classence Prep is an exam prep platform with interactive computer-based tests (CBT) and an AI companion that tracks performance and delivers personalised study recommendations.',
-    liveUrl: 'https://classenceprep.vercel.app',
-    githubUrl: 'https://github.com/yusufwahab/classence-prep',
-    featured: false,
-    status: 'Live',
-    categories: ['AI & ML', 'Web Platforms'],
-    stackTags: ['React', 'JavaScript', 'Tailwind CSS', 'Node.js'],
-    hoverMetric: null,
-    architecture: [
-      { layer: 'Frontend', tool: 'React, JavaScript, Tailwind CSS', purpose: 'UI layer & styling' },
-      { layer: 'Backend', tool: 'Node.js', purpose: 'API & AI companion logic' },
-    ],
-    highlights: [
-      'Interactive CBT-style exam tests',
-      'AI companion tracks performance over time',
-      'Personalised study recommendations',
-    ],
-    gallery: [{ src: classencePrepCover, alt: 'Classence Prep AI exam prep platform' }],
-  },
-  {
     slug: 'trustbridge',
+    capabilities: [], // TODO(owner): confirm stack
     name: 'TrustBridge',
     tagline: 'Data Access Platform',
     oneLiner: 'Lets users monitor and control how companies use their personal data.',
@@ -323,7 +529,6 @@ const existingProjects = [
       'TrustBridge lets users monitor and control how companies use their personal data, built around transparency, user control, and privacy compliance.',
     liveUrl: 'https://trust-bridge-tawny.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/TrustBridge',
-    featured: false,
     status: 'Live',
     categories: ['Web Platforms'],
     stackTags: ['React', 'JavaScript', 'Tailwind CSS'],
@@ -339,6 +544,8 @@ const existingProjects = [
   },
   {
     slug: 'linear-recreation',
+    capabilities: [],
+    earlier: true,
     name: 'Linear.app Recreation',
     tagline: 'Homepage Recreation',
     oneLiner: 'Pixel-accurate recreation of the Linear.app homepage with video integration and smooth transitions.',
@@ -346,7 +553,6 @@ const existingProjects = [
       'A pixel-accurate recreation of the Linear.app homepage, including video integration, smooth transitions, and interactive elements: a front-end craft exercise in matching a highly polished reference design.',
     liveUrl: 'https://linear-app-recreate.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/Linear-App-Recreate',
-    featured: false,
     status: 'Live',
     categories: ['Web Platforms'],
     stackTags: ['HTML', 'CSS', 'JavaScript'],
@@ -363,6 +569,8 @@ const existingProjects = [
   },
   {
     slug: 'weather-app',
+    capabilities: [],
+    earlier: true,
     name: 'Weather App',
     tagline: 'Atmospheric Monitoring',
     oneLiner: 'Consumes a public weather API for real-time weather data, handling loading and error states gracefully.',
@@ -370,7 +578,6 @@ const existingProjects = [
       'A weather application that consumes a public weather API for real-time weather data, with graceful handling of loading states and error conditions.',
     liveUrl: 'https://ecx-weather-app.vercel.app/',
     githubUrl: 'https://github.com/yusufwahab/ECX-WEATHER-APP',
-    featured: false,
     status: 'Live',
     categories: ['Web Platforms'],
     stackTags: ['HTML', 'CSS', 'JavaScript', 'API'],
@@ -391,7 +598,47 @@ const existingProjects = [
   },
 ]
 
-export const projects = [...newProjects, ...existingProjects]
+// Display order, strongest first. The first six feature on the home page.
+const ORDER = [
+  'avenza',
+  'beta',
+  'kampus-trade',
+  'classence',
+  'voxcare',
+  'vera',
+  'persona',
+  'traxs',
+  'swift-settle',
+  'rentstack',
+  'resultcrest',
+  'cluequest',
+  'soilguard',
+  'voiceiq',
+  'trustbridge',
+  'agronova',
+  'linear-recreation',
+  'weather-app',
+]
+const FEATURED_COUNT = 6
+
+const all = [...addedProjects, ...flagshipProjects, ...otherProjects]
+export const projects = ORDER.map((slug, i) => {
+  const p = all.find((x) => x.slug === slug)
+  if (!p) throw new Error(`projects: missing slug ${slug}`)
+  return { ...p, capabilities: p.capabilities ?? [], featured: i < FEATURED_COUNT, cover: p.gallery[0] }
+})
+
+export const liveProjectCount = projects.filter((p) => p.status === 'Live').length
+
+// Filters that actually have projects behind them.
+export const FILTERS = [
+  ...CATEGORIES.filter((c) => c === 'All' || projects.some((p) => p.categories.includes(c))),
+  ...(projects.some((p) => p.capabilities.includes('Mobile')) ? ['Mobile'] : []),
+]
+
+export function matchesFilter(project, filter) {
+  return filter === 'All' || project.categories.includes(filter) || project.capabilities.includes(filter)
+}
 
 export function getProjectBySlug(slug) {
   return projects.find((p) => p.slug === slug)
