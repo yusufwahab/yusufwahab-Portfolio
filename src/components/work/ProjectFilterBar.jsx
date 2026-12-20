@@ -1,11 +1,11 @@
 import clsx from 'clsx'
-import { CATEGORIES } from '../../data/projects'
+import { FILTERS } from '../../data/projects'
 
 export default function ProjectFilterBar({ active, onChange, view, onViewChange }) {
   return (
     <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap gap-2">
-        {CATEGORIES.map((cat) => (
+        {FILTERS.map((cat) => (
           <button
             key={cat}
             type="button"

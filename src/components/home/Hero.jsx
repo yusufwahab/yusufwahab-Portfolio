@@ -29,7 +29,8 @@ export default function Hero() {
     <section className="mx-auto max-w-[1140px] px-6 pb-16 pt-20 sm:pt-28">
       <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-[1fr_220px] sm:gap-12 lg:grid-cols-[1fr_340px]">
         <div>
-          <p className="eyebrow mb-5">{heroCopy.eyebrow}</p>
+          <p className="eyebrow mb-1.5">{heroCopy.eyebrow}</p>
+          <p className="eyebrow mb-5 text-[var(--accent)]">{heroCopy.subline}</p>
           <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-5xl">
             {heroCopy.headline}
           </h1>
@@ -52,6 +53,9 @@ export default function Hero() {
         <img
           src={profile.portrait}
           alt={profile.fullName}
+          width={308}
+          height={398}
+          fetchPriority="high"
           className="order-first mx-auto aspect-[4/5] w-[calc(100%-2.5rem)] border border-[var(--line)] object-cover sm:order-last sm:mx-0 sm:w-full sm:max-w-none lg:max-w-none"
         />
       </div>

@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="max-w-sm">
             <p className="font-mono text-sm text-[var(--text)]">{profile.name}</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">
-              Full-stack software engineer, web &amp; mobile. Currently building, always open to new work.
+              AI software engineer. Currently building, always open to new work.
             </p>
           </div>
 

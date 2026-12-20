@@ -17,7 +17,15 @@ export default function Lightbox({ images }) {
             onClick={() => setOpenIndex(i)}
             className="block overflow-hidden border border-[var(--line)] text-left"
           >
-            <img src={img.src} alt={img.alt} className="aspect-video w-full object-cover" />
+            <img
+              src={img.src}
+              alt={img.alt}
+              width={img.width ?? 1600}
+              height={img.height ?? 900}
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-cover object-top"
+            />
           </motion.button>
         ))}
       </div>

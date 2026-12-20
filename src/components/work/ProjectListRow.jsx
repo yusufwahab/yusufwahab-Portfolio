@@ -13,7 +13,7 @@ export default function ProjectListRow({ project }) {
         <span className="text-sm text-[var(--text-dim)]">{project.oneLiner}</span>
         <span className="font-mono text-xs text-[var(--text-dim)]">{project.stackTags.slice(0, 3).join(' · ')}</span>
         <span className="flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-[var(--text-dim)]">
-          <StatusDot />
+          <StatusDot className={project.status === 'Live' ? '' : 'opacity-60'} />
           {project.status}
         </span>
       </Link>

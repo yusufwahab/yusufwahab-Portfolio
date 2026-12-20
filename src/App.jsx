@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation, Outlet } from 'react-router-dom'
+import { Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -69,6 +69,7 @@ export default function App() {
               </PageTransition>
             }
           />
+          <Route path="/work/classence-prep" element={<Navigate to="/work/classence" replace />} />
           <Route
             path="/work/:slug"
             element={

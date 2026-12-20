@@ -10,11 +10,11 @@ export default function SystemsBoard() {
   return (
     <section className="mx-auto max-w-[1140px] px-6 py-20">
       <Reveal>
-        <p className="eyebrow mb-3">Systems board</p>
+        <p className="eyebrow mb-3">Selected work</p>
       </Reveal>
       <Reveal index={1}>
         <h2 className="mb-10 max-w-xl text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-          Shipped products, live right now.
+          Selected work.
         </h2>
       </Reveal>
 

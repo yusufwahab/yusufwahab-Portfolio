@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { projects } from '../data/projects'
+import { projects, matchesFilter } from '../data/projects'
 import ProjectCard from '../components/work/ProjectCard'
 import ProjectListRow from '../components/work/ProjectListRow'
 import ProjectFilterBar from '../components/work/ProjectFilterBar'
@@ -11,8 +11,9 @@ export default function Work() {
   const [view, setView] = useState('grid')
   const reduced = useReducedMotion()
 
-  const filtered =
-    category === 'All' ? projects : projects.filter((p) => p.categories.includes(category))
+  const matching = projects.filter((p) => matchesFilter(p, category))
+  const filtered = matching.filter((p) => !p.earlier)
+  const earlier = matching.filter((p) => p.earlier)
 
   return (
     <div className="mx-auto max-w-[1140px] px-6 py-20">
@@ -48,7 +49,20 @@ export default function Work() {
         </div>
       )}
 
-      {filtered.length === 0 && (
+      {earlier.length > 0 && (
+        <details className="mt-16 border-t border-[var(--line)] pt-6">
+          <summary className="cursor-pointer font-mono text-xs uppercase tracking-widest text-[var(--text-dim)] hover:text-[var(--text)]">
+            Earlier work ({earlier.length})
+          </summary>
+          <div className="mt-6">
+            {earlier.map((project) => (
+              <ProjectListRow key={project.slug} project={project} />
+            ))}
+          </div>
+        </details>
+      )}
+
+      {matching.length === 0 && (
         <p className="py-12 text-center text-sm text-[var(--text-dim)]">No projects in this category.</p>
       )}
     </div>

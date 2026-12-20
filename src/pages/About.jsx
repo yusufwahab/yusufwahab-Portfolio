@@ -1,12 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { bio, experience, achievements, aboutStats, profile } from '../data/profile'
+import { bio, bioClosing, experience, achievements, aboutStats, profile } from '../data/profile'
 import { technicalCapabilities } from '../data/skills'
 import { getSkillIcon } from '../data/skillIcons'
+import WhatIDo from '../components/home/WhatIDo'
+import LogoChip from '../components/work/LogoChip'
 import Reveal from '../components/layout/Reveal'
 
 export default function About() {
   const [lightbox, setLightbox] = useState(null) // { achievementIndex, imageIndex }
+  const { hash } = useLocation()
+
+  // Support /about#experience (the page scrolls to top on route change, so wait a tick).
+  useEffect(() => {
+    if (!hash) return undefined
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 150)
+    return () => clearTimeout(t)
+  }, [hash])
   return (
     <div className="mx-auto max-w-[1140px] px-6 py-20">
       <Reveal>
@@ -22,6 +33,8 @@ export default function About() {
           <img
             src={profile.portrait}
             alt={profile.fullName}
+            width={308}
+            height={398}
             className="aspect-[4/5] w-full max-w-[160px] border border-[var(--line)] object-cover"
           />
         </Reveal>
@@ -34,6 +47,7 @@ export default function About() {
           ))}
 
           <Reveal index={bio.length}>
+            <p className="mb-4 text-base leading-relaxed text-[var(--text)]">{bioClosing}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[var(--line)] pt-6">
               {aboutStats.map((s) => (
                 <div key={s.label}>
@@ -55,6 +69,9 @@ export default function About() {
           </Reveal>
         </div>
       </div>
+
+      {/* What I do (compact) */}
+      <WhatIDo compact />
 
       {/* Technical capabilities */}
       <section className="mb-20">
@@ -82,7 +99,7 @@ export default function About() {
       </section>
 
       {/* Experience */}
-      <section className="mb-20">
+      <section id="experience" className="mb-20 scroll-mt-24">
         <Reveal>
           <p className="eyebrow mb-8">Experience</p>
         </Reveal>
@@ -92,9 +109,12 @@ export default function About() {
               <article className="grid grid-cols-1 gap-6 border border-[var(--line)] p-6 sm:grid-cols-[200px_1fr]">
                 <div className="flex flex-col gap-2 border-b border-[var(--line)] pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
                   <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">{job.date}</span>
+                  {job.logo && <LogoChip logo={job.logo} className="mb-1 w-fit" />}
                   <span className="text-base font-semibold text-[var(--text)]">{job.company}</span>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">{job.focus}</span>
-                  <p className="text-sm text-[var(--text-dim)]">{job.about}</p>
+                  {job.focus && (
+                    <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">{job.focus}</span>
+                  )}
+                  {job.about && <p className="text-sm text-[var(--text-dim)]">{job.about}</p>}
                   {job.badge && (
                     <span className="w-fit border border-[var(--line)] px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-widest text-[var(--text-dim)]">
                       {job.badge}
@@ -127,30 +147,40 @@ export default function About() {
           {achievements.map((a, i) => (
             <Reveal key={a.title} index={i}>
               <article className="border border-[var(--line)]">
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ achievementIndex: i, imageIndex: 0 })}
-                  aria-label={a.images[0].alt}
-                  className="relative block aspect-video w-full cursor-pointer"
-                  style={
-                    a.coverAsBackground
-                      ? {
-                          backgroundImage: `url(${a.images[0].src})`,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                        }
-                      : undefined
-                  }
-                >
-                  {!a.coverAsBackground && (
-                    <img src={a.images[0].src} alt={a.images[0].alt} className="h-full w-full object-cover" />
-                  )}
-                  {a.images.length > 1 && (
-                    <span className="absolute bottom-2 right-2 border border-[var(--line)] bg-[var(--bg)]/85 px-2 py-0.5 font-mono text-[0.65rem] text-[var(--text-dim)]">
-                      +{a.images.length - 1} photos
-                    </span>
-                  )}
-                </button>
+                {a.images.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ achievementIndex: i, imageIndex: 0 })}
+                    aria-label={`View photos: ${a.images[0].alt}`}
+                    className="relative block aspect-video w-full cursor-pointer"
+                    style={
+                      a.coverAsBackground
+                        ? {
+                            backgroundImage: `url(${a.images[0].src})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                          }
+                        : undefined
+                    }
+                  >
+                    {!a.coverAsBackground && (
+                      <img
+                        src={a.images[0].src}
+                        alt={a.images[0].alt}
+                        width={a.images[0].width ?? 1200}
+                        height={a.images[0].height ?? 675}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    )}
+                    {a.images.length > 1 && (
+                      <span className="absolute bottom-2 right-2 border border-[var(--line)] bg-[var(--bg)]/85 px-2 py-0.5 font-mono text-[0.65rem] text-[var(--text-dim)]">
+                        +{a.images.length - 1} photos
+                      </span>
+                    )}
+                  </button>
+                )}
                 <div className="p-4">
                   <h3 className="mb-2 text-sm font-semibold text-[var(--text)]">{a.title}</h3>
                   <p className="text-sm leading-relaxed text-[var(--text-dim)]">{a.description}</p>

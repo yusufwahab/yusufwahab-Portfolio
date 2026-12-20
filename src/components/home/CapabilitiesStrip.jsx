@@ -9,7 +9,7 @@ export default function CapabilitiesStrip() {
         <Reveal>
           <p className="eyebrow mb-10">Capabilities</p>
         </Reveal>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-4">
           {capabilities.map((group, i) => (
             <Reveal key={group.label} index={i}>
               <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">

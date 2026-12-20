@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/home/Hero'
 import SystemsBoard from '../components/home/SystemsBoard'
+import WhatIDo from '../components/home/WhatIDo'
 import CapabilitiesStrip from '../components/home/CapabilitiesStrip'
 import Reveal from '../components/layout/Reveal'
 import StatusDot from '../components/layout/StatusDot'
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <WhatIDo />
       <SystemsBoard />
       <CapabilitiesStrip />
 
@@ -18,8 +20,8 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow mb-3">About</p>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-dim)]">
-              Full-stack software engineer, self-taught, currently studying Metallurgical &amp; Materials
-              Engineering at the University of Lagos, bringing an engineer's rigour to every product shipped.
+              AI software engineer, currently studying Metallurgical &amp; Materials Engineering at the
+              University of Lagos, bringing an engineer's rigour to every product shipped.
             </p>
             <Link to="/about" className="mt-4 inline-block font-mono text-sm text-[var(--accent)] hover:underline">
               Read more →
@@ -43,6 +45,8 @@ export default function Home() {
           <div className="flex items-center gap-2 font-mono text-sm text-[var(--text-dim)]">
             <StatusDot pulse />
             <span>{profile.availability}</span>
+            <span aria-hidden="true">·</span>
+            <span>{profile.location}</span>
           </div>
           <Link
             to="/contact"
