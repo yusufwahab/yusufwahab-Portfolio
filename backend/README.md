@@ -1,0 +1,46 @@
+# Ask the site: backend
+
+Transcribes a short voice question (Groq Whisper) and answers it from `facts.json`.
+No audio or question is stored or logged.
+
+## Run locally
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export GROQ_API_KEY=...            # PowerShell: $env:GROQ_API_KEY="..."
+export ALLOWED_ORIGINS=http://localhost:5173
+uvicorn main:app --reload
+```
+
+Then start the site with `VITE_ASK_API_URL=http://localhost:8000` in `.env.local`.
+
+## Try it
+
+```bash
+curl http://localhost:8000/health
+curl -F audio=@sample.webm http://localhost:8000/ask
+curl -H "Content-Type: application/json" -d '{"text":"What have you won?"}' http://localhost:8000/ask-text
+```
+
+## Environment variables
+
+| Name | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Needed for `/ask`. Without it `/ask` returns 503 and the site falls back. |
+| `ALLOWED_ORIGINS` | Comma-separated origins allowed by CORS. Default: `https://abdulwahab.yabvil.com`. |
+| `GROQ_MODEL` | Optional. Default `whisper-large-v3`. |
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+## Deploy to Render (free web service)
+
+Create a web service from this repository using `render.yaml` (root directory `backend`), add
+`GROQ_API_KEY`, then set `VITE_ASK_API_URL` to the service URL in the site's host settings.

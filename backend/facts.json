@@ -1,0 +1,626 @@
+{
+ "fallback": "I don't have that one yet. Email me at yabvil25@gmail.com and I'll answer you directly.",
+ "fallback_links": [
+  [
+   "Contact",
+   "/contact"
+  ]
+ ],
+ "facts": [
+  {
+   "id": "who",
+   "keywords": [
+    "who are you",
+    "introduce",
+    "yourself",
+    "about you",
+    "tell me about",
+    "abdulwahab",
+    "who is"
+   ],
+   "answer": "I'm Abdulwahab Yusuf, an AI software engineer in Lagos, Nigeria. I build full-stack systems, mobile apps and applied AI, and I've been building since 2022.",
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "available",
+   "keywords": [
+    "available",
+    "hire",
+    "hiring",
+    "job",
+    "role",
+    "open to work",
+    "opportunity",
+    "opportunities",
+    "recruit",
+    "freelance"
+   ],
+   "answer": "Yes, I'm open to AI and software engineering roles. The fastest way to reach me is email at yabvil25@gmail.com, or open a ticket on the Contact page.",
+   "links": [
+    [
+     "Contact",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "location",
+   "keywords": [
+    "where do you live",
+    "where are you based",
+    "based",
+    "location",
+    "live",
+    "lagos",
+    "nigeria",
+    "country",
+    "where you from",
+    "where"
+   ],
+   "answer": "I'm based in Lagos, Nigeria.",
+   "links": []
+  },
+  {
+   "id": "education",
+   "keywords": [
+    "study",
+    "studying",
+    "school",
+    "university",
+    "unilag",
+    "degree",
+    "education",
+    "student",
+    "course",
+    "where did you study",
+    "where do you study"
+   ],
+   "answer": "I'm studying Metallurgical and Materials Engineering at the University of Lagos, and building software alongside it.",
+   "links": []
+  },
+  {
+   "id": "avenza",
+   "keywords": [
+    "avenza",
+    "voice banking",
+    "bank",
+    "banking",
+    "fingerprint",
+    "webauthn",
+    "audit log",
+    "transfer"
+   ],
+   "answer": "Avenza is voice banking you can trust. You speak a transfer, approve it with your fingerprint, and every action is written to a hash-chained audit log. It has 415 tests and a Flutterwave v4 payments adapter, and it is in development. I built it with Team Forte, with Fakorode Henry and Adeyemi Muiz.",
+   "links": [
+    [
+     "Avenza case file",
+     "/work/avenza"
+    ]
+   ]
+  },
+  {
+   "id": "fintech",
+   "keywords": [
+    "fintech",
+    "finance",
+    "financial",
+    "money and trust",
+    "banking products"
+   ],
+   "answer": "Money and trust are the thread in my fintech work. Avenza is voice banking approved by fingerprint, with 415 tests. Kampus Trade holds payments in escrow on an append-only ledger. I also integrate Flutterwave, Paystack, Nomba and Squad.",
+   "links": [
+    [
+     "Work",
+     "/work"
+    ]
+   ]
+  },
+  {
+   "id": "beta",
+   "keywords": [
+    "beta",
+    "traders",
+    "informal",
+    "market",
+    "business manager",
+    "yoruba",
+    "hausa",
+    "igbo",
+    "languages"
+   ],
+   "answer": "Beta is a voice-first business manager for Nigerian informal traders. It works in four languages, it is live, and it has run a pilot with ten traders. It is built with React, Express, PostgreSQL and Modal.",
+   "links": [
+    [
+     "Beta",
+     "/work/beta"
+    ]
+   ]
+  },
+  {
+   "id": "kampus",
+   "keywords": [
+    "kampus",
+    "campus",
+    "marketplace",
+    "escrow",
+    "ledger",
+    "kampus trade",
+    "campus plug"
+   ],
+   "answer": "Kampus Trade is a campus marketplace where payments are held in escrow on an append-only ledger. It has 19 database migrations, runs as a Next.js progressive web app on a FastAPI backend, and it is live.",
+   "links": [
+    [
+     "Kampus Trade",
+     "/work/kampus-trade"
+    ]
+   ]
+  },
+  {
+   "id": "voxcare",
+   "keywords": [
+    "voxcare",
+    "deaf",
+    "speech-impaired",
+    "speech impaired",
+    "health",
+    "healthcare",
+    "amsul"
+   ],
+   "answer": "VoxCare is a health-tech product for healthcare access for Deaf and speech-impaired people. I was the backend and AI engineer on a team of five, it is live, and it placed in the top five at the AMSUL Ideathon.",
+   "links": [
+    [
+     "VoxCare",
+     "/work/voxcare"
+    ]
+   ]
+  },
+  {
+   "id": "classence",
+   "keywords": [
+    "classence",
+    "exam",
+    "adaptive",
+    "rescue quest",
+    "exam prep"
+   ],
+   "answer": "Classence is an adaptive exam-prep platform. I founded it under Yabvil.",
+   "links": [
+    [
+     "Classence",
+     "/work/classence"
+    ]
+   ]
+  },
+  {
+   "id": "vera",
+   "keywords": [
+    "vera",
+    "fraud",
+    "veltrix",
+    "identity",
+    "trust"
+   ],
+   "answer": "VERA is a fraud-detection project from Team Veltrix. It earned 3rd place at Thrive-In-Tech 6.0 and the Digital Identity and Trust Excellence Award from QoreID on 21 August 2026.",
+   "links": [
+    [
+     "VERA",
+     "/work/vera"
+    ]
+   ]
+  },
+  {
+   "id": "yabvil",
+   "keywords": [
+    "yabvil",
+    "resultcrest",
+    "result crest",
+    "cluequest",
+    "clue quest",
+    "founder",
+    "startup",
+    "company"
+   ],
+   "answer": "Yabvil is my company. I'm the founder and technical lead. Its products include Classence, ResultCrest, a multi-school results and report-card platform used by schools, and ClueQuest, a quiz and CBT platform.",
+   "links": [
+    [
+     "Work",
+     "/work"
+    ]
+   ]
+  },
+  {
+   "id": "wins",
+   "keywords": [
+    "won",
+    "win",
+    "wins",
+    "award",
+    "awards",
+    "hackathon",
+    "hackathons",
+    "prize",
+    "achievement",
+    "achievements",
+    "trophy"
+   ],
+   "answer": "I'm a nine-time hackathon winner. The latest are second runner-up at the AI Startup Challenge 2026 and a Thematic Award at Next Horizon 2026, both with Avenza, and third place at Thrive-In-Tech 6.0 with VERA.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "aisc",
+   "keywords": [
+    "ai startup challenge",
+    "ai-i-nigeria",
+    "flutterwave",
+    "runner-up",
+    "runner up",
+    "forte"
+   ],
+   "answer": "At the AI Startup Challenge 2026 on 8 December, Team Forte took second runner-up with Avenza. It was organised by AI-i-Nigeria and sponsored by Flutterwave.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "nexthorizon",
+   "keywords": [
+    "next horizon",
+    "thematic",
+    "open innovation",
+    "116"
+   ],
+   "answer": "Avenza won a Thematic Award in Open Innovation at the Next Horizon Hackathon on 28 and 29 November 2026. It was one of seven teams awarded from 116 entries.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "thrive",
+   "keywords": [
+    "thrive",
+    "thrive-in-tech",
+    "qoreid",
+    "third place",
+    "3rd place"
+   ],
+   "answer": "At Thrive-In-Tech 6.0 on 21 August 2026, Team Veltrix took third place and the Digital Identity and Trust Excellence Award from QoreID.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "pidec",
+   "keywords": [
+    "pidec",
+    "nexus",
+    "interdepartmental",
+    "engineering competition"
+   ],
+   "answer": "At PIDEC 1.0, the Prototype Interdepartmental Engineering Competition, Team Nexus took second runner-up on 28 August 2026.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "allon",
+   "keywords": [
+    "all on",
+    "allon",
+    "technical lead",
+    "watt warriors",
+    "renewable",
+    "energy"
+   ],
+   "answer": "I won Best Technical Lead at the All On @10 Hackathon, a renewable energy hackathon, with Team Watt Warriors.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "otherwins",
+   "keywords": [
+    "ai4telco",
+    "telco",
+    "microsoft",
+    "zecathon",
+    "zenith",
+    "amsul",
+    "dare",
+    "access youth",
+    "tech forge",
+    "finalist",
+    "semi-finalist"
+   ],
+   "answer": "I also won AI4Telco at Microsoft AI Skills Week, was a top 20 finalist at Zecathon, placed in the top five at the AMSUL Ideathon, was a semi-finalist at the DARE Nigeria Innovation Challenge, and pitched as a top 10 finalist at Access Youth Tech Forge.",
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "stack",
+   "keywords": [
+    "stack",
+    "technologies",
+    "tech stack",
+    "tools",
+    "languages",
+    "frameworks",
+    "what do you use"
+   ],
+   "answer": "My stack spans seven layers and 63 tools. On the front end I use React, Next.js and TypeScript. On the back end, FastAPI, Python, Node.js and Express. For mobile, React Native and Expo. For data and AI, PostgreSQL, Redis, Modal and speech models. And AWS, Vercel and Supabase for cloud.",
+   "links": [
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  },
+  {
+   "id": "frontend",
+   "keywords": [
+    "frontend",
+    "front end",
+    "react",
+    "next",
+    "typescript",
+    "tailwind",
+    "web",
+    "website"
+   ],
+   "answer": "On the front end I build with React, Next.js, TypeScript, Vite, Tailwind CSS, TanStack Query and Framer Motion.",
+   "links": [
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  },
+  {
+   "id": "backend",
+   "keywords": [
+    "backend",
+    "back end",
+    "fastapi",
+    "python",
+    "node",
+    "express",
+    "api",
+    "server",
+    "database",
+    "postgres",
+    "postgresql"
+   ],
+   "answer": "On the back end I use Python with FastAPI, Node.js with Express, SQLAlchemy, Alembic and Pydantic, with PostgreSQL, MongoDB and Redis for data.",
+   "links": [
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  },
+  {
+   "id": "mobile",
+   "keywords": [
+    "mobile",
+    "react native",
+    "expo",
+    "flutter",
+    "android",
+    "ios",
+    "phone app"
+   ],
+   "answer": "I build mobile apps with React Native and Expo, and I also work with Flutter. I built three React Native apps for the GafGas LPG delivery platform.",
+   "links": [
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  },
+  {
+   "id": "ai",
+   "keywords": [
+    "ai",
+    "artificial intelligence",
+    "machine learning",
+    "model",
+    "models",
+    "voice",
+    "speech",
+    "llm",
+    "whisper"
+   ],
+   "answer": "AI is built into my products: speech models for Nigerian languages in Beta, voice approval and fraud detection in Avenza and VERA, and healthcare access for Deaf and speech-impaired people in VoxCare. I serve models with Modal and use Amazon Bedrock and Groq.",
+   "links": [
+    [
+     "Work",
+     "/work"
+    ]
+   ]
+  },
+  {
+   "id": "payments",
+   "keywords": [
+    "payment",
+    "payments",
+    "flutterwave",
+    "paystack",
+    "nomba",
+    "squad",
+    "money"
+   ],
+   "answer": "I integrate payments with Flutterwave, Paystack, Nomba and Squad. Avenza uses a Flutterwave v4 adapter and Kampus Trade uses a Paystack adapter.",
+   "links": [
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  },
+  {
+   "id": "experience",
+   "keywords": [
+    "experience",
+    "worked",
+    "work history",
+    "career",
+    "roles",
+    "jobs",
+    "history"
+   ],
+   "answer": "I'm the founder and technical lead at Yabvil, and technical lead at The Mastermind Network. I built three React Native apps at GafGas, worked as a software developer at Avzdax, freelanced as a frontend developer, and started as a frontend tutor at Real Awesome in 2023.",
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ]
+   ]
+  },
+  {
+   "id": "gafgas",
+   "keywords": [
+    "gafgas",
+    "lpg",
+    "gas delivery"
+   ],
+   "answer": "At GafGas in 2026 I built and deployed three React Native apps for an LPG delivery platform, with Flutterwave payments and backend APIs.",
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ]
+   ]
+  },
+  {
+   "id": "mastermind",
+   "keywords": [
+    "mastermind",
+    "community",
+    "network",
+    "templates",
+    "students"
+   ],
+   "answer": "At The Mastermind Network I'm technical lead. I lead the community's mobile and web apps and built a central API so students can share and find tech opportunities.",
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ]
+   ]
+  },
+  {
+   "id": "avzdax",
+   "keywords": [
+    "avzdax",
+    "raspberry",
+    "camera",
+    "pi"
+   ],
+   "answer": "At Avzdax I built web apps with React and Node.js, and fixed a live-video freeze on a Raspberry Pi camera device that runs AI models.",
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ]
+   ]
+  },
+  {
+   "id": "contact",
+   "keywords": [
+    "contact",
+    "email",
+    "reach",
+    "github",
+    "linkedin",
+    "twitter",
+    "x ",
+    "resume",
+    "résumé",
+    "cv",
+    "message"
+   ],
+   "answer": "You can email me at yabvil25@gmail.com, find me on GitHub as yusufwahab, on LinkedIn as Abdulwahab Yusuf, and on X as abdulwahab2504. My résumé is on the Contact page.",
+   "links": [
+    [
+     "Contact",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "howthis",
+   "keywords": [
+    "how does this work",
+    "this site",
+    "this feature",
+    "ask the site",
+    "who is answering",
+    "are you ai",
+    "chatgpt",
+    "real"
+   ],
+   "answer": "This answer comes from a small backend I built. Your voice is transcribed, then matched to answers I wrote myself, so nothing here is invented.",
+   "links": [
+    [
+     "Lab",
+     "/lab"
+    ]
+   ]
+  },
+  {
+   "id": "what",
+   "keywords": [
+    "specialise",
+    "specialize",
+    "skills",
+    "full stack",
+    "full-stack",
+    "capabilities",
+    "strengths",
+    "build",
+    "good",
+    "best at",
+    "strong"
+   ],
+   "answer": "I work across the whole stack: scalable backends, web interfaces, mobile apps and AI models. My work leans towards fintech, voice, education and health.",
+   "links": [
+    [
+     "Work",
+     "/work"
+    ],
+    [
+     "Stack",
+     "/about/stack"
+    ]
+   ]
+  }
+ ]
+}
