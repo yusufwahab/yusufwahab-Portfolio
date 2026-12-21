@@ -72,7 +72,7 @@ function Answer({ ask }) {
   )
 }
 
-// The one place to ask: photo, the answer with its player, suggestions, and a mic or text input.
+// The one place to ask: the answer with its player, suggestions, and a mic or text input.
 export default function AskCard({ ask, questions, onAsk, onReplayIntro }) {
   const card = useRef(null)
   const mic = useRef(null)
@@ -102,19 +102,9 @@ export default function AskCard({ ask, questions, onAsk, onReplayIntro }) {
   }
 
   return (
-    <section ref={card} aria-label="Ask Abdulwahab" className="panel alt flex w-full min-w-0 scroll-mb-20 flex-col self-start overflow-hidden lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      {!answered && (
-        <img
-          src={profile.photo.src}
-          alt={profile.photo.alt}
-          width={profile.photo.width}
-          height={profile.photo.height}
-          fetchPriority="high"
-          className="h-48 w-full object-cover object-[center_18%] sm:h-56"
-        />
-      )}
+    <section ref={card} aria-label="Ask Abdulwahab" className="panel alt flex w-full min-w-0 scroll-mb-20 flex-col self-start overflow-hidden">
       <div className="flex items-center gap-3 border-b border-[var(--divider)] px-4 py-3">
-        {answered && <img src={profile.photo.src} alt="" className="h-9 w-9 rounded-full border border-[var(--amber)] object-cover object-top" />}
+        <img src={profile.photo.src} alt="" className="h-9 w-9 rounded-full border border-[var(--amber)] object-cover object-top" />
         <div className="min-w-0">
           <p className="text-sm font-semibold">Ask Abdulwahab</p>
           <p className="mono truncate text-[11px] text-[var(--muted)]">{STATUS[state]}</p>

@@ -58,10 +58,19 @@ export default function Home() {
           }}
         />
       )}
-      <div className="grid gap-5 pt-7 pb-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:gap-x-12">
-        <div className="flex min-w-0 flex-col gap-4 lg:pt-6">
+      <div className="grid gap-5 pt-7 pb-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-x-12">
+        <div className="relative isolate flex min-w-0 flex-col justify-end gap-4 overflow-hidden rounded-2xl border border-[var(--border)] px-4 pt-56 pb-5 md:min-h-[420px] md:justify-center md:p-8 md:*:max-w-[430px] lg:min-h-[440px]">
+          <img
+            src={profile.photo.src}
+            alt={profile.photo.alt}
+            width={profile.photo.width}
+            height={profile.photo.height}
+            fetchPriority="high"
+            className="absolute inset-x-0 top-0 -z-20 h-[380px] w-full object-cover object-[center_15%] md:inset-y-0 md:right-0 md:bottom-auto md:left-auto md:h-[108%] md:w-[46%] md:!max-w-none"
+          />
+          <div aria-hidden="true" className="hero-fade absolute inset-0 -z-10 md:!max-w-none" />
           <p className="mono text-[11.5px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER · FULL-STACK · WEB · MOBILE</p>
-          <h1 className="title max-w-[640px]" style={{ fontSize: 'clamp(30px, 4.6vw, 50px)' }}>
+          <h1 className="title max-w-[640px]" style={{ fontSize: 'clamp(30px, 3.4vw, 42px)' }}>
             I build software that has to hold up in the real world.
           </h1>
           <p className="max-w-[580px] text-[15px] text-[var(--soft)] md:text-base">
@@ -79,16 +88,17 @@ export default function Home() {
           </div>
         </div>
 
-        <AskCard ask={ask} questions={CHIPS} onAsk={askChip} onReplayIntro={() => setWelcome(true)} />
-
-          <dl className="grid self-start lg:col-start-1 grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3">
-            {FACTS.map(([k, v]) => (
-              <div key={k} className="bg-[var(--panel)] px-3.5 py-2.5 last:col-span-2 sm:last:col-span-2">
-                <dt className="mono text-[10px] tracking-[0.1em] text-[var(--muted)]">{k}</dt>
-                <dd className="text-[13px] font-medium">{v}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="flex min-w-0 flex-col gap-5">
+          <AskCard ask={ask} questions={CHIPS} onAsk={askChip} onReplayIntro={() => setWelcome(true)} />
+            <dl className="grid grid-cols-2 lg:!grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3">
+              {FACTS.map(([k, v]) => (
+                <div key={k} className="bg-[var(--panel)] px-3.5 py-2.5 last:col-span-2 sm:last:col-span-2">
+                  <dt className="mono text-[10px] tracking-[0.1em] text-[var(--muted)]">{k}</dt>
+                  <dd className="text-[13px] font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
+        </div>
       </div>
 
       <section className="flex flex-col gap-3.5 pt-2 pb-2">

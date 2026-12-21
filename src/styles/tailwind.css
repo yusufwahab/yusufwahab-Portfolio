@@ -201,6 +201,15 @@ body {
     font-size: 16px;
     padding: 12px 14px;
   }
+  /* Keeps the hero text readable over the photo: fades up on phones, across on wider screens. */
+  .hero-fade {
+    background: linear-gradient(to bottom, rgb(10 12 15 / 0.05) 80px, rgb(10 12 15 / 0.82) 240px, var(--bg) 370px);
+  }
+  @media (min-width: 768px) {
+    .hero-fade {
+      background: linear-gradient(to right, var(--bg) 54%, rgb(10 12 15 / 0.6) 64%, rgb(10 12 15 / 0) 80%);
+    }
+  }
   .row-btn {
     display: flex;
     width: 100%;
