@@ -40,7 +40,17 @@ pip install pytest
 pytest
 ```
 
-## Deploy to Render (free web service)
+## Deploy to Vercel
 
-Create a web service from this repository using `render.yaml` (root directory `backend`), add
-`GROQ_API_KEY`, then set `VITE_ASK_API_URL` to the service URL in the site's host settings.
+The backend is its own Vercel project, built from the same repository as the site.
+
+1. In Vercel, choose **Add New > Project** and import this repository again.
+2. Set **Root Directory** to `backend`. Vercel finds the FastAPI `app` in `main.py`.
+3. Add the environment variables `GROQ_API_KEY` and
+   `ALLOWED_ORIGINS=https://abdulwahab.yabvil.com`, then deploy.
+4. Check that `https://<backend-project>.vercel.app/health` responds.
+5. In the site's Vercel project, set `VITE_ASK_API_URL` to
+   `https://<backend-project>.vercel.app` and redeploy. Vite reads it at build time.
+
+The rate limiter keeps its counts in memory, so on Vercel each function instance counts
+separately and the limits are approximate.

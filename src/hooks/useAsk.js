@@ -49,7 +49,7 @@ export function useAsk() {
 
   useEffect(() => cancel, [cancel])
 
-  // Wake the free host before the visitor taps. Failures do not matter.
+  // Warm the backend before the visitor taps. Failures do not matter.
   useEffect(() => {
     if (API) fetch(`${API}/health`).catch(() => {})
   }, [])
