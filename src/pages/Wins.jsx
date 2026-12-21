@@ -30,7 +30,7 @@ function Award({ win }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 p-4 md:p-6">
-        <p className="mono text-[11px] tracking-[0.12em] text-[var(--amber)] uppercase">{win.when}</p>
+        {win.when && <p className="mono text-[11px] tracking-[0.12em] text-[var(--amber)] uppercase">{win.when}</p>}
         <h2 className="text-xl leading-tight font-semibold md:text-2xl">{win.title}</h2>
         <p className="text-sm font-medium">{win.rank}</p>
         <p className="text-sm text-[var(--soft)]">{win.body}</p>
@@ -44,7 +44,7 @@ export default function Wins() {
     <>
       <AboutTabs />
       <div className="wrap">
-        <PageHeader kicker={`Trophy case · ${profile.wins}× hackathon winner`} title="Podiums, with the photos to prove it." />
+        <PageHeader kicker={`Trophy case · ${profile.wins}× hackathon winner`} title="Hackathons and awards, with the photos to prove it." />
         <Explorer
           items={awards}
           getKey={(w) => w.title}
@@ -52,7 +52,7 @@ export default function Wins() {
             <>
               <span className="text-[15px] font-semibold">{w.title}</span>
               <span className="text-[12.5px] text-[var(--muted-2)]">{w.rank}</span>
-              <span className="mono text-[10.5px] text-[var(--muted)] uppercase">{w.when}</span>
+              {w.when && <span className="mono text-[10.5px] text-[var(--muted)] uppercase">{w.when}</span>}
             </>
           )}
           renderDetail={(win) => <Award key={win.title} win={win} />}

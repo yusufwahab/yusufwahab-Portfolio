@@ -9,8 +9,14 @@ import forgePitch from '../assets/achievements/access-youth-tech-forge-pitch.web
 import forgeTeam from '../assets/achievements/access-youth-tech-forge-team.webp'
 import zecathon from '../assets/moments/zecathon.webp'
 import beMint from '../assets/moments/be-mint.webp'
-import allonPitch from '../assets/moments/allon-pitch.webp'
-import allonTeam from '../assets/moments/allon-team.webp'
+import msftWinner from '../assets/achievements/microsoft-ai-skills-winner.webp'
+import msftStage from '../assets/achievements/microsoft-ai-skills-stage.webp'
+import allonPitch from '../assets/achievements/allon-hackathon-pitch.webp'
+import allonPrize from '../assets/achievements/allon-hackathon-prize.webp'
+import bemintTeam from '../assets/achievements/bemint-hackathon-team.webp'
+import ecocyclers from '../assets/achievements/ecocyclers-bemint-hackathon.webp'
+import ecx from '../assets/achievements/ecx.webp'
+import winTeam from '../assets/achievements/hackathon-win.webp'
 
 const img = (src, alt, width, height) => ({ src, alt, width, height })
 
@@ -60,21 +66,56 @@ export const awards = [
       img(forgeTeam, 'Team Forte at Access Youth Tech Forge 2026', 1200, 800),
     ],
   },
+  {
+    when: '2026',
+    title: 'Microsoft AI Skills Week Lagos',
+    rank: 'Winner, AI4Telco',
+    body: 'Winner of AI4Telco at the Microsoft AI Skills Hackathon 2026, held during AI Skills Week Lagos.',
+    photos: [
+      img(msftWinner, 'Team holding the Winner banner at the Microsoft AI Skills Hackathon 2026', 900, 1200),
+      img(msftStage, 'On stage with the winning team at Microsoft AI Skills Week Lagos 2026', 1200, 675),
+    ],
+  },
+  {
+    when: '',
+    title: 'All On @10 Renewable Energy Hackathon',
+    rank: 'Best Technical Lead',
+    body: 'Team Watt Warriors, at the All On 10th anniversary hackathon on renewable energy.',
+    photos: [
+      img(allonPitch, 'Pitching to the judges at the All On @10 Renewable Energy Hackathon', 1200, 800),
+      img(allonPrize, 'Team Watt Warriors with solar panel prizes at the All On @10 Hackathon', 1200, 541),
+    ],
+  },
+  {
+    when: '',
+    title: 'Be-Mint 2.0 Hackathon',
+    rank: 'Team EcoCyclers',
+    body: 'Pitched with Team EcoCyclers at the hackathon powered by Be-Mint 2.0.',
+    photos: [
+      img(bemintTeam, 'Team in front of the Be-MINT banners', 1200, 686),
+      img(ecocyclers, 'EcoCyclers closing pitch slide, powered by Be-Mint 2.0', 1080, 612),
+    ],
+  },
+  {
+    when: '',
+    title: 'Engineering Coding Challenge (ECX)',
+    rank: 'University-wide competition',
+    body: 'Competed university-wide against engineering peers in problem solving.',
+    photos: [
+      img(ecx, 'At the UNILAG Engineering Coding Challenge (ECX) grand finale', 900, 1200),
+    ],
+  },
 ]
 
 export const also = [
-  'AI4Telco winner · Microsoft AI Skills Week',
-  'Best Technical Lead · All On @10',
   'Top 5 · AMSUL Ideathon · VoxCare',
   'Top 20 · Zecathon',
   'Semi-finalist · DARE Nigeria',
   'President · Be-Mint Empowerment Program',
-  'UNILAG Engineering Coding Challenge (ECX)',
 ]
 
 export const moments = [
+  { ...img(winTeam, 'Hackathon winning team', 627, 836), caption: 'Hackathon winning team' },
   { ...img(zecathon, 'The team at Zecathon 6.0', 900, 600), caption: 'Zecathon 6.0 · Top 20 finalist' },
   { ...img(beMint, 'At the Be-MINT 2.0 handover ceremony', 900, 1200), caption: 'Be-MINT 2.0 · Handover ceremony' },
-  { ...img(allonPitch, 'Pitching to the judges at the All On @10 Hackathon', 900, 600), caption: 'All On @10 Hackathon · Pitching to the judges' },
-  { ...img(allonTeam, 'The Watt Warriors team at the All On @10 Hackathon', 900, 405), caption: 'All On @10 Hackathon · Team Watt Warriors' },
 ]
