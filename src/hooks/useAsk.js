@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import facts from '../../backend/facts.json'
+import { track } from '../lib/analytics'
 import { noCatch, reply } from '../lib/match'
 import * as player from '../lib/player'
 
@@ -56,7 +57,14 @@ export function useAsk() {
     setState('idle')
   }, [])
 
-  const askText = useCallback((text) => show(reply(facts, text)), [show])
+  const askText = useCallback(
+    (text, how) => {
+      const data = reply(facts, text)
+      track('ask', { how, topic: data.id }) // the topic matched, never the words
+      show(data)
+    },
+    [show]
+  )
 
   const recognise = useCallback(
     (id) => {
@@ -67,7 +75,7 @@ export function useAsk() {
       rec.lang = 'en-NG'
       rec.onresult = (e) => {
         heard = true
-        if (id === run.current) askText(e.results[0][0].transcript)
+        if (id === run.current) askText(e.results[0][0].transcript, 'voice')
       }
       rec.onend = () => {
         clearTimeout(timer.current)
@@ -112,7 +120,7 @@ export function useAsk() {
           if (id !== run.current) return
           // The server is used for the transcript; the answer and its recording are chosen here.
           // A reply without a transcript field is a message to show, such as the rate limit.
-          if (data.transcript) askText(data.transcript)
+          if (data.transcript) askText(data.transcript, 'voice')
           else if (data.answer) show({ audio: [], ...data })
           else show(noCatch(facts))
         } catch {
@@ -134,14 +142,15 @@ export function useAsk() {
     setResult(null)
     setState('idle') // the old answer is gone; recording starts after the permission check
     player.unlock()
+    track('mic-tap')
     if (API && window.MediaRecorder && navigator.mediaDevices?.getUserMedia) record(run.current)
     else recognise(run.current)
   }, [state, cancel, record, recognise])
 
   const chip = useCallback(
-    (text) => {
+    (text, how = 'button') => {
       cancel()
-      askText(text)
+      askText(text, how)
     },
     [cancel, askText]
   )

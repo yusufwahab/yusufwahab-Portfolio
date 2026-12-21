@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from '../lib/analytics'
 import { Link } from 'react-router-dom'
 import { FILTERS, projects, statusOf } from '../data/projects'
 import LogoTags from '../components/ui/LogoTag'
@@ -48,7 +49,10 @@ export default function Work() {
         <p className="max-w-[640px] text-sm text-[var(--soft)]">Filter by what it does. Open any card for the case file.</p>
         <div className="scroller flex gap-1.5 pt-1.5" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
-            <button key={f} type="button" className="pick shrink-0" aria-pressed={f === filter} onClick={() => setFilter(f)}>
+            <button key={f} type="button" className="pick shrink-0" aria-pressed={f === filter} onClick={() => {
+              setFilter(f)
+              track('work-filter', { filter: f })
+            }}>
               {f}
             </button>
           ))}

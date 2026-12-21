@@ -37,9 +37,9 @@ export default function Home() {
     localStorage.setItem(SEEN, '1')
     setWelcome(false)
   }
-  const askChip = (text) => {
+  const askChip = (text, how) => {
     player.unlock()
-    ask.chip(text)
+    ask.chip(text, how)
   }
 
   return (

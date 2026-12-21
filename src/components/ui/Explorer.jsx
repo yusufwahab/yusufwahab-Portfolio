@@ -9,7 +9,7 @@ const subscribe = (notify) => {
 
 // A list with a detail view. Wide screens show the detail beside the list;
 // phones open it directly under the item that was tapped.
-export default function Explorer({ items, getKey, renderItem, renderDetail, initialKey }) {
+export default function Explorer({ items, getKey, renderItem, renderDetail, initialKey, onOpen }) {
   const wide = useSyncExternalStore(subscribe, () => window.matchMedia(WIDE).matches)
   const start = initialKey ? items.findIndex((item) => getKey(item) === initialKey) : -1
   const [index, setIndex] = useState(Math.max(start, 0))
@@ -26,6 +26,7 @@ export default function Explorer({ items, getKey, renderItem, renderDetail, init
   const select = (i) => {
     setOpen(wide || i !== index || !open)
     setIndex(i)
+    if (i !== index || !open) onOpen?.(items[i])
     // Closing an item above can push this one off screen.
     if (!wide) requestAnimationFrame(() => rows.current[i]?.scrollIntoView({ block: 'nearest' }))
   }

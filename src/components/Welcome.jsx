@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as player from '../lib/player'
+import { track } from '../lib/analytics'
 import { intro } from '../data/intro'
 import { profile } from '../data/profile'
 import Mic from './ui/Mic'
@@ -26,6 +27,7 @@ export default function Welcome({ questions, onClose, onAsk, onVoice }) {
   }, [phase])
 
   const start = () => {
+    track('intro-played')
     setPhase('playing')
     setTime(0)
     player.play([intro.audio], (playing) => !playing && setPhase('done'))

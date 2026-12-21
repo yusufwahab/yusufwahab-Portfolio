@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from '../lib/analytics'
 import { profile } from '../data/profile'
 import { socials } from '../data/socials'
 import { SocialIcon } from '../components/ui/Socials'
@@ -38,6 +39,7 @@ export default function Contact() {
       })
       if (res.ok) {
         setStatus('success')
+        track('contact-sent', { kind })
         form.reset()
       } else {
         setStatus('error')

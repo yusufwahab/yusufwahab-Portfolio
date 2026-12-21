@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '../../lib/analytics'
 
 const COLOURS = { light: '#faf8f4', dark: '#0a0c0f' }
 const SYSTEM_LIGHT = '(prefers-color-scheme: light)'
@@ -37,6 +38,7 @@ export default function ThemeToggle() {
     const next = theme === 'light' ? 'dark' : 'light'
     apply(next)
     setTheme(next)
+    track('theme', { to: next })
     try {
       localStorage.setItem('theme', next)
     } catch {

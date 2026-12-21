@@ -96,7 +96,7 @@ export default function AskCard({ ask, questions, onAsk, onReplayIntro }) {
   const submit = (e) => {
     e.preventDefault()
     if (!question.trim()) return
-    onAsk(question.trim())
+    onAsk(question.trim(), 'typed')
     setQuestion('')
   }
 

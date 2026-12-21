@@ -7,6 +7,7 @@ import LogoChip from '../components/ui/LogoChip'
 import PageHeader from '../components/ui/PageHeader'
 import { also, awards, moments } from '../data/wins'
 import { profile } from '../data/profile'
+import { track } from '../lib/analytics'
 
 function Award({ win }) {
   const [photo, setPhoto] = useState(0)
@@ -15,7 +16,10 @@ function Award({ win }) {
   return (
     <article className="panel flex flex-col overflow-hidden lg:flex-row">
       <div className="flex flex-col items-center justify-center gap-2 bg-[var(--deep)] p-3 lg:w-1/2">
-        <button type="button" onClick={() => setViewing(true)} aria-label={`View full screen: ${current.alt}`} className={`cursor-zoom-in ${win.cover ? 'w-full' : ''}`}>
+        <button type="button" onClick={() => {
+          setViewing(true)
+          track('photo-viewer', { card: win.id })
+        }} aria-label={`View full screen: ${current.alt}`} className={`cursor-zoom-in ${win.cover ? 'w-full' : ''}`}>
           <img
             src={current.src}
             alt={current.alt}
@@ -78,6 +82,7 @@ export default function Wins() {
         <Explorer
           key={jump ? key : 'list'}
           initialKey={jump}
+          onOpen={(w) => track('trophy-card', { card: w.id })}
           items={awards}
           getKey={(w) => w.id}
           renderItem={(w) => (
