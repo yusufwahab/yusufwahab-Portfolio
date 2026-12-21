@@ -47,7 +47,7 @@ export default function TopBar() {
             ))}
           </nav>
         )}
-        <div className="flex items-center gap-3">
+        <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
           <span className="mono flex items-center gap-2 text-xs text-[var(--muted-2)]">
             <span className="h-2 w-2 rounded-full bg-[var(--green)]" />
             Available for work

@@ -44,10 +44,11 @@ export default function ThemeToggle() {
     }
   }
 
-  const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+  // Names the mode the button switches to.
+  const label = theme === 'light' ? 'Dark mode' : 'Light mode'
 
   return (
-    <button type="button" className="icon-btn !h-8 !w-8" onClick={toggle} aria-label={label} title={label}>
+    <button type="button" className="chip shrink-0 gap-1.5 whitespace-nowrap hover:border-[var(--amber)]" onClick={toggle}>
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         {theme === 'light' ? (
           <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
@@ -58,6 +59,7 @@ export default function ThemeToggle() {
           </>
         )}
       </svg>
+      {label}
     </button>
   )
 }
