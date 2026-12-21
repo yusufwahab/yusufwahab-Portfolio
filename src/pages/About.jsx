@@ -30,17 +30,13 @@ export default function About() {
               I turn complex ideas into production-ready products.
             </h1>
             <p className="max-w-[640px] text-[15px] text-[var(--body)]">
-              I&apos;m an AI Software Engineer. From architecting full-stack systems and building scalable backends to developing intuitive
-              interfaces, mobile applications, and integrating AI models, I work across the entire engineering stack to bring products to life.
+              I’m an AI Software Engineer working at the intersection of software engineering and applied artificial intelligence. I build web applications using JavaScript, TypeScript, React.js, Next.js, Tailwind CSS and other frontend frameworks and libraries. I develop backend services and scalable APIs with Python, FastAPI, Node.js, Express.js and other backend technologies, while building cross-platform mobile applications using React Native, Expo and related tools. My experience with data systems includes PostgreSQL, MongoDB, Supabase and other database technologies. I also work with cloud services and infrastructure, including the AWS SDK, Docker and other deployment and integration tools. On the AI side, I develop and integrate intelligent systems using PyTorch, Hugging Face, large language models and other AI/ML technologies, with applications spanning speech recognition, natural language processing, intelligent automation and fraud detection.
             </p>
             <p className="max-w-[640px] text-[15px] text-[var(--body)]">
-              A nine-time hackathon winner and founder of Classence, I have built and shipped products across many industries, including
-              fintech, education, health, agriculture, telecoms and real estate, taking ideas from first architecture to working, real-world
-              solutions.
+              I’m a nine-time hackathon winner and the founder of Classence, an adaptive learning platform designed to help Nigerian students prepare more effectively for examinations. Beyond education technology, I’ve worked on products spanning fintech, voice technology and other applied AI solutions. I enjoy taking complex ideas from initial architecture and engineering through implementation, testing and deployment, with a focus on building practical products that solve real-world problems.
             </p>
             <p className="max-w-[640px] text-[15px] text-[var(--body)]">
-              Alongside my degree at UNILAG, I learnt software through Frontend Masters, Python at NitHub, software engineering, data
-              structures, algorithms and system design at HatchDev, and courses on Coursera, freeCodeCamp and Scrimba.
+              Alongside my degree at the University of Lagos (UNILAG), I continuously invest in my technical growth through Frontend Masters, NITHub, HatchDev, Coursera, freeCodeCamp and Scrimba. I complement these with independent research, technical documentation and hands-on experimentation, continually deepening my understanding of software architecture, data structures and algorithms, system design, backend engineering and artificial intelligence.
             </p>
           </div>
           <div className="panel alt w-full overflow-hidden sm:w-[320px]">
