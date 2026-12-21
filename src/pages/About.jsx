@@ -45,7 +45,7 @@ export default function About() {
               alt={profile.photo.alt}
               width={profile.photo.width}
               height={profile.photo.height}
-              className="h-56 w-full object-cover object-top"
+              className="h-80 w-full object-cover object-top sm:h-72"
             />
             <dl className="mono flex flex-col gap-2.5 px-5 py-4 text-[12.5px]">
               {facts.map(([k, v]) => (

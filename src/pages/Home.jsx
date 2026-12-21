@@ -59,14 +59,14 @@ export default function Home() {
         />
       )}
       <div className="grid gap-5 pt-7 pb-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-x-12">
-        <div className="relative isolate flex min-w-0 flex-col justify-end gap-4 overflow-hidden rounded-2xl border border-[var(--border)] px-4 pt-56 pb-5 md:min-h-[420px] md:justify-center md:p-8 md:*:max-w-[430px] lg:min-h-[440px]">
+        <div className="relative isolate flex min-w-0 flex-col justify-end gap-4 overflow-hidden rounded-2xl border border-[var(--border)] px-4 pt-80 pb-5 md:min-h-[420px] md:justify-center md:p-8 md:*:max-w-[430px] lg:min-h-[440px]">
           <img
             src={profile.photo.src}
             alt={profile.photo.alt}
             width={profile.photo.width}
             height={profile.photo.height}
             fetchPriority="high"
-            className="absolute inset-x-0 top-0 -z-20 h-[380px] w-full object-cover object-[center_15%] md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[46%] md:!max-w-none"
+            className="absolute inset-x-0 top-0 -z-20 h-[440px] w-full object-cover object-top md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[46%] md:!max-w-none"
           />
           <div aria-hidden="true" className="hero-fade absolute inset-0 -z-10 md:!max-w-none" />
           <p className="mono text-[11.5px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER</p>

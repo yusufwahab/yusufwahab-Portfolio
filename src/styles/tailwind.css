@@ -236,7 +236,7 @@ body {
   }
   /* Keeps the hero text readable over the photo: fades up on phones, across on wider screens. */
   .hero-fade {
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 5%, transparent) 80px, color-mix(in srgb, var(--bg) var(--veil), transparent) 240px, var(--bg) 370px);
+    background: linear-gradient(to bottom, transparent 220px, color-mix(in srgb, var(--bg) var(--veil), transparent) 340px, var(--bg) 430px);
   }
   @media (min-width: 768px) {
     .hero-fade {
