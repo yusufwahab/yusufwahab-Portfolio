@@ -19,7 +19,7 @@ function Section({ title, children }) {
 
 function Log({ title, lines }) {
   return (
-    <section className="panel flex flex-col gap-3 p-4 md:p-4">
+    <section className="panel terminal flex flex-col gap-3 p-4 md:p-4">
       <h2 className="kicker">{title}</h2>
       {lines.map((line) => (
         <p key={line} className="text-sm text-[var(--body)]">
@@ -79,7 +79,7 @@ export default function ProjectDetail() {
           alt={project.cover.alt}
           width={project.cover.width ?? 1600}
           height={project.cover.height ?? 900}
-          className="h-48 w-full min-w-0 flex-[1_1_340px] rounded-2xl border border-[var(--border)] object-cover object-top md:h-72 md:w-auto"
+          className="cover h-48 w-full min-w-0 flex-[1_1_340px] rounded-2xl border border-[var(--border)] object-cover object-top md:h-72 md:w-auto"
         />
       </div>
 
@@ -119,7 +119,7 @@ export default function ProjectDetail() {
         <div className="flex min-w-0 flex-[1_1_400px] flex-col">
           {project.decisions ? <Log title="Decisions log" lines={project.decisions} /> : <Log title="Highlights" lines={project.highlights} />}
         </div>
-        <section className="panel flex min-w-0 flex-[1_1_320px] flex-col gap-3 p-4 md:p-4 text-sm">
+        <section className="panel terminal flex min-w-0 flex-[1_1_320px] flex-col gap-3 p-4 md:p-4 text-sm">
           <h2 className="kicker muted">File</h2>
           <dl className="flex flex-col gap-3">
             {project.team && <FileRow label="Team">{project.team}</FileRow>}

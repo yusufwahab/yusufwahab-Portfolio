@@ -123,7 +123,7 @@ export default function Home() {
                   height={project.cover.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-40 w-full object-cover object-top md:h-32"
+                  className="cover h-40 w-full object-cover object-top md:h-32"
                 />
                 <span className="flex flex-col gap-1.5 p-3 md:p-4">
                   <span className="mono flex items-center gap-2 text-[11.5px] tracking-[0.1em] uppercase" style={{ color: status.color }}>

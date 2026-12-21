@@ -18,7 +18,7 @@ function Card({ project }) {
         height={project.cover.height ?? 900}
         loading="lazy"
         decoding="async"
-        className="h-16 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-full sm:rounded-none"
+        className="cover h-16 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-full sm:rounded-none"
       />
       <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:p-3.5">
         <span className="flex items-center justify-between gap-2">

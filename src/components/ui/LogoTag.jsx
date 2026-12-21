@@ -22,14 +22,14 @@ export function Logo({ name, size = 20 }) {
   if (d) {
     return (
       <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="shrink-0">
-        <path d={d} fill="#E8EBEF" />
+        <path d={d} fill="currentColor" />
       </svg>
     )
   }
   return (
     <span
       aria-hidden="true"
-      className="mono inline-flex shrink-0 items-center justify-center rounded-[5px] bg-[var(--border)] font-medium text-[var(--amber)]"
+      className="monogram mono inline-flex shrink-0 items-center justify-center rounded-[5px] bg-[var(--border)] font-medium text-[var(--amber)]"
       style={{ width: size, height: size, fontSize: size * 0.48 }}
     >
       {monogram(name)}

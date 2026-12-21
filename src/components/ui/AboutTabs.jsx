@@ -16,11 +16,7 @@ export default function AboutTabs() {
             key={to}
             to={to}
             end
-            className={({ isActive }) =>
-              `inline-flex min-h-10 items-center justify-center border-b-2 text-xs whitespace-nowrap sm:px-4 sm:text-[13px] ${
-                isActive ? 'border-[var(--amber)] font-semibold text-[var(--amber)]' : 'border-transparent font-medium text-[var(--soft)]'
-              }`
-            }
+            className="tab inline-flex min-h-10 items-center justify-center text-xs font-medium whitespace-nowrap sm:px-4 sm:text-[13px]"
           >
             {label}
           </NavLink>

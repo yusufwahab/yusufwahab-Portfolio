@@ -78,7 +78,7 @@ export default function Contact() {
                 ) : (
                   <textarea id={id} name={id} rows={3} className="field resize-y" aria-invalid={!!errors[id]} />
                 )}
-                {errors[id] && <p className="mt-1 text-sm text-red-400">{errors[id]}</p>}
+                {errors[id] && <p className="mt-1 text-sm text-[var(--danger)]">{errors[id]}</p>}
               </div>
             ))}
             <button type="submit" disabled={status === 'submitting'} className="btn primary self-start !px-7">

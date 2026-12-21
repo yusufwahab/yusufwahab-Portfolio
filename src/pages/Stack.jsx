@@ -21,7 +21,7 @@ export default function Stack() {
             </span>
           )}
           renderDetail={(layer) => (
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--deep)] p-4 md:p-5">
+            <div className="terminal rounded-xl border border-[var(--border)] bg-[var(--deep)] p-4 md:p-5">
               <p className="mono mb-3 text-xs break-all text-[var(--amber)]">abdulwahab@lagos:~$ ls {layer.dir}/</p>
               <LogoTags names={layer.tools} size={16} />
             </div>

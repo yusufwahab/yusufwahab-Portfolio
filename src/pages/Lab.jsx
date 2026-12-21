@@ -25,7 +25,7 @@ export default function Lab() {
   return (
     <div className="wrap">
       <PageHeader kicker="Lab · a console for the curious" title="Run a command. Get the facts." />
-      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--deep)]">
+      <div className="terminal mt-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--deep)]">
         <div className="scroller flex gap-1.5 border-b border-[var(--border)] bg-[var(--panel)] p-2.5" role="group" aria-label="Commands">
           {COMMANDS.map((c, i) => (
             <button key={c.name} type="button" className="pick mono shrink-0 !rounded-lg" aria-pressed={i === index} onClick={() => setIndex(i)}>

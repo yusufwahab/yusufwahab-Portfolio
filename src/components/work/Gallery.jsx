@@ -10,7 +10,7 @@ export default function Gallery({ images }) {
           height={img.height ?? 900}
           loading="lazy"
           decoding="async"
-          className="aspect-[3/2] w-full rounded-2xl border border-[var(--border)] object-cover object-top"
+          className="cover aspect-[3/2] w-full rounded-2xl border border-[var(--border)] object-cover object-top"
         />
       ))}
     </div>

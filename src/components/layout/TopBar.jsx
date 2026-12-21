@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import ThemeToggle from '../ui/ThemeToggle'
 
 const NAV = [
   ['/work', 'Work'],
@@ -15,7 +16,7 @@ export default function TopBar() {
   const parts = pathname.split('/').filter(Boolean)
 
   return (
-    <header className="border-b border-[var(--divider)]">
+    <header className="terminal border-b border-[var(--divider)] bg-[var(--bg)]">
       <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3.5">
         <nav aria-label="Breadcrumb" className="mono text-sm break-all">
           <Link to="/" className="text-[var(--amber)]">
@@ -40,16 +41,19 @@ export default function TopBar() {
         {!parts.length && (
           <nav aria-label="Primary" className="mono hidden gap-7 text-xs tracking-[0.12em] uppercase md:flex">
             {NAV.map(([to, label]) => (
-              <Link key={to} to={to} className="text-[#c2cad2] hover:text-[var(--amber)]">
+              <Link key={to} to={to} className="text-[var(--nav)] hover:text-[var(--amber)]">
                 {label}
               </Link>
             ))}
           </nav>
         )}
-        <span className="mono flex items-center gap-2 text-xs text-[var(--muted-2)]">
-          <span className="h-2 w-2 rounded-full bg-[var(--green)]" />
-          Available for work
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="mono flex items-center gap-2 text-xs text-[var(--muted-2)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--green)]" />
+            Available for work
+          </span>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
