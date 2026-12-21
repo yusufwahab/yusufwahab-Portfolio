@@ -386,10 +386,8 @@
     "your story",
     "get into tech"
    ],
-   "answer": "I started building in 2022 and learnt by shipping things. First came interfaces in React, then back-ends, then mobile apps, then AI. Hackathons pushed me to finish products under pressure, and nine wins later, that habit is the core of how I work.",
-   "audio": [
-    "/voice/how-started.m4a"
-   ],
+   "answer": "I started building in 2022 and learnt by shipping things. First came interfaces in React, then back-ends, then mobile apps, then AI. Hackathons pushed me to finish products under pressure, and eight wins later, that habit is the core of how I work.",
+   "audio": [],
    "links": [
     [
      "About",
@@ -855,6 +853,66 @@
    ]
   },
   {
+   "id": "truewire",
+   "keywords": [
+    "truewire",
+    "true wire",
+    "misinformation",
+    "fake news",
+    "fact check",
+    "democracy",
+    "election"
+   ],
+   "answer": "TrueWire is a real-time misinformation checker for Nigeria. You submit a claim by text, link or voice, and it returns a verdict with sources from a fact-check archive. It was shortlisted for the live pitch finale at the AI and Democracy Forum 2026 in Abuja.",
+   "audio": [],
+   "links": [
+    [
+     "TrueWire case file",
+     "/work/truewire"
+    ],
+    [
+     "Live site",
+     "https://true-wire-three.vercel.app/"
+    ]
+   ]
+  },
+  {
+   "id": "tmo",
+   "keywords": [
+    "tmo",
+    "olusoji",
+    "education impact",
+    "impact challenge",
+    "classence win",
+    "did classence win"
+   ],
+   "answer": "Classence won first place at the Michael Olusoji Foundation Education Impact Challenge in August 2026.",
+   "audio": [],
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins#tmo"
+    ]
+   ]
+  },
+  {
+   "id": "ai4telco",
+   "keywords": [
+    "ai4telco",
+    "ai4 telco",
+    "microsoft hackathon",
+    "ai skills week"
+   ],
+   "answer": "We won the AI4Telco hackathon at Microsoft AI Skills Week Lagos 2026.",
+   "audio": [],
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins#ai4telco"
+    ]
+   ]
+  },
+  {
    "id": "wins",
    "keywords": [
     "won",
@@ -875,14 +933,11 @@
     "next horizon",
     "pidec",
     "all on",
-    "ai4telco",
     "zecathon",
     "amsul"
    ],
-   "answer": "I have won several hackathons and competition awards, and each one taught me something about building under pressure. The stories and photos are on my Wins page.",
-   "audio": [
-    "/voice/wins.m4a"
-   ],
+   "answer": "Eight hackathon wins, including Microsoft AI4Telco, All On at 10, Avzdax, Thrive-In-Tech, Next Horizon, PIDEC, the AI Startup Challenge and the TMO Foundation challenge with Classence.",
+   "audio": [],
    "links": [
     [
      "Trophy case",

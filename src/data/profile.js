@@ -7,7 +7,7 @@ export const profile = {
   role: 'AI Software Engineer',
   location: 'Lagos, Nigeria',
   since: '2022',
-  wins: 9,
+  wins: 8,
   email: 'yabvil25@gmail.com',
   github: 'https://github.com/yusufwahab',
   linkedin: 'https://www.linkedin.com/in/abdulwahab-yusuf-285703265',

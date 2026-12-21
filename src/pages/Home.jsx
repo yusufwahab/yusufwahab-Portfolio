@@ -74,8 +74,8 @@ export default function Home() {
             I build software that has to hold up in the real world.
           </h1>
           <p className="max-w-[580px] text-[15px] text-[var(--soft)] md:text-base">
-            From architecting full-stack systems and building scalable backends to developing intuitive interfaces, mobile applications, and
-            integrating AI models, I work across the entire engineering stack to bring products to life.
+            I’m an AI Software Engineer. I design and build complete products: scalable FastAPI and Node.js backends, React and Next.js
+            interfaces, React Native mobile apps, and the AI models inside them, from speech recognition to fraud detection.
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             <Link to="/work" className="btn primary">

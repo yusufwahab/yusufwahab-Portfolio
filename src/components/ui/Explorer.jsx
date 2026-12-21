@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 const WIDE = '(min-width: 768px)'
 const subscribe = (notify) => {
@@ -9,11 +9,19 @@ const subscribe = (notify) => {
 
 // A list with a detail view. Wide screens show the detail beside the list;
 // phones open it directly under the item that was tapped.
-export default function Explorer({ items, getKey, renderItem, renderDetail }) {
+export default function Explorer({ items, getKey, renderItem, renderDetail, initialKey }) {
   const wide = useSyncExternalStore(subscribe, () => window.matchMedia(WIDE).matches)
-  const [index, setIndex] = useState(0)
+  const start = initialKey ? items.findIndex((item) => getKey(item) === initialKey) : -1
+  const [index, setIndex] = useState(Math.max(start, 0))
   const [open, setOpen] = useState(true) // phones can close the open item
   const rows = useRef([])
+  const root = useRef(null)
+
+  // Arriving on a particular item: bring it into view.
+  useEffect(() => {
+    if (start >= 0) (wide ? root.current : rows.current[start])?.scrollIntoView({ block: 'start' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const select = (i) => {
     setOpen(wide || i !== index || !open)
@@ -23,7 +31,7 @@ export default function Explorer({ items, getKey, renderItem, renderDetail }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 py-4 md:flex-row md:items-start">
+    <div ref={root} className="flex scroll-mt-3 flex-col gap-4 py-4 md:flex-row md:items-start">
       <ul className="flex flex-col gap-1.5 md:w-[320px] md:shrink-0">
         {items.map((item, i) => {
           const current = i === index && (wide || open)

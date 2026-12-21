@@ -24,10 +24,12 @@ import voiceiqCover from '../assets/projects/voiceiq/cover.webp'
 import personaCover from '../assets/projects/persona/cover.webp'
 import swiftSettleCover from '../assets/projects/swift-settle/cover.webp'
 import rentstackCover from '../assets/projects/rentstack/cover.webp'
+import truewireCover from '../assets/projects/truewire/cover.webp'
 
 const img = (src, alt, width, height) => ({ src, alt, width, height })
 const logoResultcrest = { src: resultcrestLogo, width: 900, height: 450 }
 const logoCluequest = { src: cluequestLogo, width: 512, height: 512 }
+const logoClassence = { src: '/images/achievements/classence-logo.png', alt: 'Classence logo', width: 480, height: 430 }
 
 
 
@@ -230,6 +232,35 @@ const flagshipProjects = [
 // ── Added in the portfolio refresh ──
 const addedProjects = [
   {
+    slug: 'truewire',
+    name: 'TrueWire',
+    tagline: 'Misinformation checks for Nigeria',
+    oneLiner:
+      'A real-time misinformation detection tool for Nigeria: submit a claim as text, a link or by voice and get a verdict, an explanation and sources from a fact-check archive.',
+    whyItMatters: 'Shortlisted for the live pitch finale of the SandBox Challenge at the AI and Democracy Forum 2026.',
+    overview:
+      'A real-time misinformation detection tool for Nigeria. A user submits a claim as text, a link or by voice and gets a verdict, an explanation and sources from a fact-check archive. Claims outside the archive are not given an invented verdict; they are marked unconfirmed.',
+    liveUrl: 'https://true-wire-three.vercel.app/',
+    githubUrl: 'https://github.com/yusufwahab/TrueWire',
+    status: 'Live',
+    categories: ['AI & ML', 'Web Platforms'],
+    capabilities: ['AI', 'Frontend', 'Backend'],
+    stackTags: [
+      'React 19', 'Vite', 'React Router', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'Render', 'Supabase',
+      'Groq', 'Google Gemini', 'rss-parser', 'Web Speech API', 'YarnGPT', 'Vercel',
+    ],
+    hoverMetric: null,
+    role: 'Built with Musa Ahmad',
+    architecture: [],
+    highlights: [
+      'Verify a claim by text, link or voice',
+      'A live feed of claims spreading now, and reporting',
+      'Accounts with a dashboard, saved claims and notifications',
+      'Speech-to-text input and narrated answers',
+    ],
+    gallery: [img(truewireCover, 'TrueWire', 1600, 816)],
+  },
+  {
     slug: 'avenza',
     name: 'Avenza',
     tagline: 'AI voice banking layer',
@@ -333,6 +364,7 @@ const addedProjects = [
     hoverMetric: null,
     role: 'Founder and technical lead.',
     partOf: 'yabvil',
+    logo: logoClassence,
     awards: ['Semi-finalist (top 14), Kola Adesina DARE Nigeria Innovation Challenge, NGM Conference 5.0, October 2026'],
     architecture: [
       { layer: 'Frontend', tool: 'React, JavaScript, Tailwind CSS', purpose: 'UI layer & styling' },
@@ -551,7 +583,7 @@ const otherProjects = [
 
 // Display order, strongest first.
 const ORDER = [
-  'avenza', 'beta', 'kampus-trade', 'classence', 'voxcare', 'vera', 'persona', 'traxs', 'swift-settle',
+  'avenza', 'beta', 'kampus-trade', 'classence', 'voxcare', 'truewire', 'vera', 'persona', 'traxs', 'swift-settle',
   'rentstack', 'resultcrest', 'cluequest', 'soilguard', 'voiceiq', 'trustbridge', 'agronova',
   'linear-recreation', 'weather-app',
 ]
@@ -598,6 +630,23 @@ const view = {
     proof: 'Founder project',
     metrics: [['BKT', 'Mastery tracking'], ['30', 'Players per room'], ['4', 'Exams covered']],
   },
+  truewire: {
+    tags: ['AI and voice', 'Live'],
+    what: 'Real-time misinformation checks for Nigeria, by text, link or voice.',
+    proof: 'SandBox Challenge finalist',
+    chips: ['SandBox Challenge finalist · AI and Democracy Forum 2026'],
+    flow: [
+      ['Submit', 'A claim goes in as text, a link or by voice.'],
+      ['Check', 'It is checked against the fact-check archive.'],
+      ['Answer', 'A verdict comes back with an explanation and sources.'],
+      ['Or hold', 'A claim outside the archive is marked unconfirmed.'],
+    ],
+    decisions: [
+      'No invented verdicts: a claim that is not in the archive is marked unconfirmed.',
+      'The archive refreshes itself: a job polls 9 RSS feeds every 15 minutes, extracts claims with an LLM, filters routine news and removes duplicates.',
+      'Two model providers: Groq first, Gemini as fallback.',
+    ],
+  },
   voxcare: {
     tags: ['AI and voice', 'Live'],
     what: 'Healthcare access for Deaf and speech-impaired people.',
@@ -629,7 +678,7 @@ export const projects = ORDER.map((slug) => {
   const p = all.find((x) => x.slug === slug)
   if (!p) throw new Error(`projects: missing slug ${slug}`)
   const merged = { what: p.oneLiner, summary: p.oneLiner, ...p, ...view[slug] }
-  return { ...merged, cover: { ...p.gallery[0], alt: `${p.name} interface` } }
+  return { ...merged, cover: { ...p.gallery[0], alt: p.slug === 'truewire' ? p.name : `${p.name} interface` } }
 })
 
 export const mainProjects = projects.filter((p) => !p.earlier)

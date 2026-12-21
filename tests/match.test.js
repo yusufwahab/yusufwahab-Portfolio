@@ -25,6 +25,10 @@ const CASES = [
   ['Are you AI?', 'how-this-works'],
   ['Can I see your CV?', 'cv'],
   ['Tell me about your community work', 'community'],
+  ['What is TrueWire?', 'truewire'],
+  ['Do you do anything about fake news?', 'truewire'],
+  ['Did Classence win anything?', 'tmo'],
+  ['Tell me about AI4Telco', 'ai4telco'],
   ['What is the weather today?', 'fallback'],
 ]
 
