@@ -69,7 +69,7 @@ export default function Home() {
             className="absolute inset-x-0 top-0 -z-20 h-[380px] w-full object-cover object-[center_15%] md:inset-y-0 md:right-0 md:bottom-auto md:left-auto md:h-[108%] md:w-[46%] md:!max-w-none"
           />
           <div aria-hidden="true" className="hero-fade absolute inset-0 -z-10 md:!max-w-none" />
-          <p className="mono text-[11.5px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER · FULL-STACK · WEB · MOBILE</p>
+          <p className="mono text-[11.5px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER</p>
           <h1 className="title max-w-[640px]" style={{ fontSize: 'clamp(30px, 3.4vw, 42px)' }}>
             I build software that has to hold up in the real world.
           </h1>
@@ -111,7 +111,7 @@ export default function Home() {
             </Link>
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {BOARD.map(({ slug, desc, metric, role, stack, project }) => {
             const status = statusOf(project)
             return (
@@ -123,7 +123,7 @@ export default function Home() {
                   height={project.cover.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-24 w-full object-cover object-top md:h-32"
+                  className="h-40 w-full object-cover object-top md:h-32"
                 />
                 <span className="flex flex-col gap-1.5 p-3 md:p-4">
                   <span className="mono flex items-center gap-2 text-[11.5px] tracking-[0.1em] uppercase" style={{ color: status.color }}>
