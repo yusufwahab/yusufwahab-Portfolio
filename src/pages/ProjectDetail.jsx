@@ -1,178 +1,174 @@
-import { useEffect } from 'react'
+import { Fragment } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-light'
-import yaml from 'react-syntax-highlighter/dist/esm/languages/prism/yaml'
-import python from 'react-syntax-highlighter/dist/esm/languages/prism/python'
-import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
-
-SyntaxHighlighter.registerLanguage('yaml', yaml)
-SyntaxHighlighter.registerLanguage('python', python)
-import { getProjectBySlug, getAdjacentProjects } from '../data/projects'
+import { mainProjects, projects, statusOf } from '../data/projects'
+import LogoTags from '../components/ui/LogoTag'
+import LogoChip from '../components/ui/LogoChip'
 import ArchitectureTable from '../components/work/ArchitectureTable'
-import Lightbox from '../components/work/Lightbox'
-import CapabilityChips from '../components/work/CapabilityChips'
-import LogoChip from '../components/work/LogoChip'
-import StatusDot from '../components/layout/StatusDot'
-import Reveal from '../components/layout/Reveal'
+import Gallery from '../components/work/Gallery'
+
+const display = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+function Section({ title, children }) {
+  return (
+    <section className="flex flex-col gap-4 py-4">
+      <h2 className="kicker muted">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+function Log({ title, lines }) {
+  return (
+    <section className="panel flex flex-col gap-3 p-6">
+      <h2 className="kicker">{title}</h2>
+      {lines.map((line) => (
+        <p key={line} className="text-[15px] text-[var(--body)]">
+          <span className="mono text-[var(--amber)]">&gt;</span> {line}
+        </p>
+      ))}
+    </section>
+  )
+}
+
+function FileRow({ label, children }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-[var(--divider)] pb-2 last:border-b-0 last:pb-0">
+      <dt className="shrink-0 text-[var(--muted)]">{label}</dt>
+      <dd className="min-w-0 text-right break-words">{children}</dd>
+    </div>
+  )
+}
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const project = getProjectBySlug(slug)
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [slug])
-
+  const project = projects.find((p) => p.slug === slug)
   if (!project) return <Navigate to="/work" replace />
 
-  const { previous, next } = getAdjacentProjects(slug)
+  const next = mainProjects[(mainProjects.indexOf(project) + 1) % mainProjects.length]
+  const status = statusOf(project)
+  const chips = project.chips ?? project.awards ?? []
+  const rest = project.gallery.slice(1)
 
   return (
-    <div className="mx-auto max-w-[1140px] px-6 py-20">
-      {/* Header */}
-      <Reveal>
-        <p className="eyebrow mb-3">{project.tagline}</p>
-        <div className="mb-4 flex flex-wrap items-center gap-4">
-          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">{project.name}</h1>
-          <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">
-            <StatusDot pulse={project.status === 'Live'} />
-            {project.status}
-          </span>
-          <LogoChip logo={project.logo} />
-        </div>
-        <p className="mb-3 max-w-2xl text-base text-[var(--text-dim)]">{project.oneLiner}</p>
-        {project.whyItMatters && <p className="mb-6 max-w-2xl text-base text-[var(--text)]">{project.whyItMatters}</p>}
-        {project.partOf && (
-          <p className="mb-6 font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">Part of Yabvil</p>
-        )}
-        <div className="mb-6 flex flex-wrap items-center gap-4">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener"
-              className="font-mono text-sm text-[var(--accent)] hover:underline"
-            >
-              Visit live →
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener"
-              className="font-mono text-sm text-[var(--text-dim)] hover:text-[var(--text)]"
-            >
-              GitHub →
-            </a>
+    <div className="wrap">
+      <div className="flex flex-wrap items-stretch gap-10 pt-11 pb-6">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col justify-center gap-4">
+          <p className="kicker" style={{ color: status.color }}>
+            Case file {String(projects.indexOf(project) + 1).padStart(2, '0')} · {status.label}
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <h1 className="title" style={{ fontSize: 'clamp(38px, 6vw, 64px)' }}>
+              {project.name}
+            </h1>
+            <LogoChip logo={project.logo} />
+          </div>
+          <p className="max-w-[620px] text-xl leading-snug text-[var(--body)]">{project.summary}</p>
+          {project.whyItMatters && <p className="max-w-[620px] text-[var(--soft)]">{project.whyItMatters}</p>}
+          {chips.length > 0 && (
+            <ul className="flex flex-wrap gap-2.5">
+              {chips.map((c) => (
+                <li key={c} className={`chip ${c.startsWith('Thematic') ? 'amber' : ''}`}>
+                  {c}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-        <CapabilityChips capabilities={project.capabilities} className="mb-3" />
-        <div className="mb-16 flex flex-wrap gap-1.5">
-          {project.stackTags.map((tag) => (
-            <span key={tag} className="border border-[var(--line)] px-2 py-0.5 font-mono text-xs text-[var(--text-dim)]">
-              {tag}
-            </span>
+        <img
+          src={project.cover.src}
+          alt={project.cover.alt}
+          width={project.cover.width ?? 1600}
+          height={project.cover.height ?? 900}
+          className="h-[240px] w-full min-w-0 flex-[1_1_340px] rounded-2xl border border-[var(--border)] object-cover object-top md:h-[320px] md:w-auto"
+        />
+      </div>
+
+      {project.metrics && (
+        <ul className="flex flex-wrap gap-4 py-2">
+          {project.metrics.map(([value, label]) => (
+            <li key={label} className="panel flex-[1_1_200px] px-5 py-[18px]">
+              <div className="text-[26px] font-semibold text-[var(--amber)]">{value}</div>
+              <div className="mono pt-1.5 text-xs tracking-[0.1em] text-[var(--muted)] uppercase">{label}</div>
+            </li>
           ))}
-        </div>
-      </Reveal>
-
-      {/* Overview */}
-      <Reveal>
-        <section className="mb-16 max-w-2xl">
-          <p className="eyebrow mb-3">Overview</p>
-          <p className="text-base leading-relaxed text-[var(--text)]">{project.overview}</p>
-        </section>
-      </Reveal>
-
-      {(project.role || project.awards?.length > 0) && (
-        <Reveal>
-          <section className="mb-16 max-w-2xl">
-            {project.role && (
-              <>
-                <p className="eyebrow mb-3">Role</p>
-                <p className="mb-8 text-base leading-relaxed text-[var(--text)]">{project.role}</p>
-              </>
-            )}
-            {project.awards?.length > 0 && (
-              <>
-                <p className="eyebrow mb-3">Awards</p>
-                <ul className="flex flex-col gap-2">
-                  {project.awards.map((a) => (
-                    <li key={a} className="flex gap-3 text-sm leading-relaxed text-[var(--text)]">
-                      <span className="mt-1 text-[var(--accent)]">★</span>
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
-        </Reveal>
+        </ul>
       )}
 
-      {/* Architecture */}
-      {project.architecture?.length > 0 && (
-        <Reveal>
-          <section className="mb-16">
-            <p className="eyebrow mb-3">Architecture</p>
-            <ArchitectureTable rows={project.architecture} />
-          </section>
-        </Reveal>
-      )}
-
-      {/* Code snippet, optional */}
-      {project.codeSnippet && (
-        <Reveal>
-          <section className="mb-16">
-            <p className="eyebrow mb-3">{project.codeSnippet.caption}</p>
-            <div className="overflow-x-auto border border-[var(--line)] text-sm">
-              <SyntaxHighlighter
-                language={project.codeSnippet.language}
-                style={oneDark}
-                customStyle={{ margin: 0, background: 'var(--surface)', padding: '1.25rem' }}
-              >
-                {project.codeSnippet.code}
-              </SyntaxHighlighter>
-            </div>
-          </section>
-        </Reveal>
-      )}
-
-      {/* Highlights */}
-      <Reveal>
-        <section className="mb-16 max-w-2xl">
-          <p className="eyebrow mb-3">Highlights</p>
-          <ul className="flex flex-col gap-3">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-sm leading-relaxed text-[var(--text)]">
-                <span className="mt-1 text-[var(--accent)]">→</span>
-                <span>{h}</span>
-              </li>
+      {project.flow && (
+        <Section title="How it flows">
+          <ol className="flex flex-col items-stretch md:flex-row">
+            {project.flow.map(([name, text], i) => (
+              <Fragment key={name}>
+                {i > 0 && (
+                  <li aria-hidden="true" className="mono flex items-center justify-center text-lg text-[var(--amber)] md:w-7">
+                    <span className="rotate-90 md:rotate-0">→</span>
+                  </li>
+                )}
+                <li className="panel alt flex flex-1 flex-col gap-2 p-5">
+                  <span className="mono text-xs text-[var(--amber)]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[22px] font-semibold">{name}</span>
+                  <span className="text-sm text-[var(--soft)]">{text}</span>
+                </li>
+              </Fragment>
             ))}
-          </ul>
-        </section>
-      </Reveal>
+          </ol>
+        </Section>
+      )}
 
-      {/* Gallery */}
-      <Reveal>
-        <section className="mb-16">
-          <p className="eyebrow mb-3">Gallery</p>
-          {project.gallery.length > 0 ? (
-            <Lightbox images={project.gallery} />
-          ) : (
-            <p className="text-sm text-[var(--text-dim)]">Screenshots pending, not yet supplied.</p>
-          )}
+      <div className="flex flex-wrap items-start gap-6 py-4">
+        <div className="flex min-w-0 flex-[1_1_400px] flex-col">
+          {project.decisions ? <Log title="Decisions log" lines={project.decisions} /> : <Log title="Highlights" lines={project.highlights} />}
+        </div>
+        <section className="panel flex min-w-0 flex-[1_1_320px] flex-col gap-3 p-6 text-sm">
+          <h2 className="kicker muted">File</h2>
+          <dl className="flex flex-col gap-3">
+            {project.team && <FileRow label="Team">{project.team}</FileRow>}
+            {!project.team && project.role && <FileRow label="Role">{project.role}</FileRow>}
+            {project.partOf && <FileRow label="Part of">Yabvil</FileRow>}
+            <FileRow label="Status">{project.status}</FileRow>
+            {project.stackTags.length > 0 && (
+              <FileRow label="Stack">
+                <LogoTags names={project.stackTags} className="justify-end" />
+              </FileRow>
+            )}
+            {project.githubUrl && (
+              <FileRow label="Code">
+                <a className="link" href={project.githubUrl} target="_blank" rel="noopener">
+                  {display(project.githubUrl)}
+                </a>
+              </FileRow>
+            )}
+            {project.liveUrl && (
+              <FileRow label="Live">
+                <a className="link" href={project.liveUrl} target="_blank" rel="noopener">
+                  {display(project.liveUrl)}
+                </a>
+              </FileRow>
+            )}
+          </dl>
         </section>
-      </Reveal>
+      </div>
 
-      {/* Footer nav */}
-      <nav className="flex items-center justify-between border-t border-[var(--line)] pt-8" aria-label="Project navigation">
-        <Link to={`/work/${previous.slug}`} className="font-mono text-sm text-[var(--text-dim)] hover:text-[var(--text)]">
-          ← {previous.name}
+      {rest.length > 0 && (
+        <Section title={slug === 'avenza' ? 'On stage' : 'Gallery'}>
+          <Gallery images={slug === 'avenza' ? rest.map((g) => ({ ...g, alt: 'Pitching Avenza on stage at Access Youth Tech Forge 2026' })) : rest} />
+        </Section>
+      )}
+
+      {project.architecture?.length > 0 && (
+        <Section title="Architecture">
+          <ArchitectureTable rows={project.architecture} />
+        </Section>
+      )}
+
+      <nav aria-label="Case files" className="flex flex-wrap gap-4 pt-6">
+        <Link to="/work" className="card-link flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--border-2)] p-5">
+          <span className="mono text-xs tracking-[0.12em] text-[var(--muted)]">← BACK</span>
+          <span className="text-[22px] font-semibold">All services</span>
         </Link>
-        <Link to={`/work/${next.slug}`} className="font-mono text-sm text-[var(--text-dim)] hover:text-[var(--text)]">
-          {next.name} →
+        <Link to={`/work/${next.slug}`} className="flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--amber)] p-5 text-right">
+          <span className="mono text-xs tracking-[0.12em] text-[var(--amber)]">NEXT CASE FILE →</span>
+          <span className="text-[22px] font-semibold">{next.name}</span>
         </Link>
       </nav>
     </div>

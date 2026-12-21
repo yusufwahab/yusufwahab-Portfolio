@@ -1,0 +1,56 @@
+import { Fragment } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+
+const NAV = [
+  ['/work', 'Work'],
+  ['/about', 'About'],
+  ['/lab', 'Lab'],
+  ['/contact', 'Contact'],
+]
+const LABELS = { wins: 'trophy-case' }
+
+// Breadcrumb styled like a terminal prompt; every segment is a real link.
+export default function TopBar() {
+  const { pathname } = useLocation()
+  const parts = pathname.split('/').filter(Boolean)
+
+  return (
+    <header className="border-b border-[var(--divider)]">
+      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5">
+        <nav aria-label="Breadcrumb" className="mono text-sm break-all">
+          <Link to="/" className="text-[var(--amber)]">
+            abdulwahab@lagos
+          </Link>
+          <span className="text-[var(--muted)]">:~</span>
+          {parts.map((part, i) => (
+            <Fragment key={part}>
+              <span className="text-[var(--muted)]">/</span>
+              <Link
+                to={`/${parts.slice(0, i + 1).join('/')}`}
+                aria-current={i === parts.length - 1 ? 'page' : undefined}
+                className="hover:text-[var(--amber)]"
+              >
+                {LABELS[part] ?? part}
+              </Link>
+            </Fragment>
+          ))}
+          <span className="text-[var(--muted)]">$</span>
+          {!parts.length && ' systems'}
+        </nav>
+        {!parts.length && (
+          <nav aria-label="Primary" className="mono hidden gap-7 text-xs tracking-[0.12em] uppercase md:flex">
+            {NAV.map(([to, label]) => (
+              <Link key={to} to={to} className="text-[#c2cad2] hover:text-[var(--amber)]">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
+        <span className="mono flex items-center gap-2 text-xs text-[var(--muted-2)]">
+          <span className="h-2 w-2 rounded-full bg-[var(--green)]" />
+          Available for work
+        </span>
+      </div>
+    </header>
+  )
+}

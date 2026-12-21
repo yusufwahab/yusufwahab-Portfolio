@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import StatusDot from '../components/layout/StatusDot'
-import Reveal from '../components/layout/Reveal'
 import { profile } from '../data/profile'
 
+const KINDS = ['Role', 'Project', 'Just saying hi']
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqegljaj'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
   const [errors, setErrors] = useState({})
+  const [kind, setKind] = useState(KINDS[0])
 
   function validate(data) {
     const next = {}
@@ -45,116 +45,66 @@ export default function Contact() {
     }
   }
 
+  const lines = [
+    [`mailto:${profile.email}`, `Email · ${profile.email}`],
+    [profile.github, 'GitHub · yusufwahab'],
+    [profile.linkedin, 'LinkedIn · Abdulwahab Yusuf'],
+    [profile.twitter, 'X · abdulwahab2504'],
+    [profile.whatsapp, 'WhatsApp'],
+    [profile.resumeUrl, 'Résumé PDF'],
+  ]
+  const fields = [
+    ['name', 'NAME', 'text', 'name'],
+    ['email', 'EMAIL', 'email', 'email'],
+    ['message', 'WHAT NEEDS TO SHIP', null, 'off'],
+  ]
+
   return (
-    <div className="mx-auto max-w-[1140px] px-6 py-20">
-      <Reveal>
-        <p className="eyebrow mb-3">Contact</p>
-        <h1 className="mb-4 max-w-xl text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-          Get in touch
-        </h1>
-        <div className="mb-12 flex items-center gap-2 font-mono text-sm text-[var(--text-dim)]">
-          <StatusDot pulse />
-          <span>{profile.availability}</span>
-        </div>
-      </Reveal>
-
-      <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
-        <Reveal>
-          <div>
-            <p className="eyebrow mb-4">Reach me directly</p>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <a href={`mailto:${profile.email}`} className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  {profile.email}
-                </a>
-              </li>
-              <li>
-                <a href={profile.github} target="_blank" rel="noopener" className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  GitHub: {profile.github.replace('https://', '')}
-                </a>
-              </li>
-              <li>
-                <a href={profile.linkedin} target="_blank" rel="noopener" className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  LinkedIn: {profile.linkedin.replace('https://www.', '')}
-                </a>
-              </li>
-              <li>
-                <a href={profile.twitter} target="_blank" rel="noopener" className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  X / Twitter: {profile.twitter.replace('https://', '')}
-                </a>
-              </li>
-              <li>
-                <a href={profile.whatsapp} target="_blank" rel="noopener" className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={profile.resumeUrl} download className="text-sm text-[var(--text)] hover:text-[var(--accent)]">
-                  Download résumé →
-                </a>
-              </li>
-            </ul>
+    <div className="wrap">
+      <div className="flex flex-wrap items-start gap-12 pt-11 pb-6">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <p className="kicker">Open a ticket</p>
+          <h1 className="title">Have something that needs to ship?</h1>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="What is this about?">
+            {KINDS.map((k) => (
+              <button key={k} type="button" className="pick" aria-pressed={k === kind} onClick={() => setKind(k)}>
+                {k}
+              </button>
+            ))}
           </div>
-        </Reveal>
-
-        <Reveal index={1}>
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-            <div>
-              <label htmlFor="name" className="mb-1.5 block font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
-              />
-              {errors.name && <p className="mt-1 text-xs text-red-400">{errors.name}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="email" className="mb-1.5 block font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="your@email.com"
-                className="w-full border border-[var(--line)] bg-transparent px-3 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
-              />
-              {errors.email && <p className="mt-1 text-xs text-red-400">{errors.email}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="message" className="mb-1.5 block font-mono text-xs uppercase tracking-widest text-[var(--text-dim)]">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                placeholder="Tell me about your project..."
-                className="w-full resize-y border border-[var(--line)] bg-transparent px-3 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)]"
-              />
-              {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === 'submitting'}
-              className="w-fit border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              {status === 'submitting' ? 'Sending...' : 'Send message'}
+          <form onSubmit={handleSubmit} noValidate className="flex max-w-[560px] flex-col gap-3.5">
+            <input type="hidden" name="topic" value={kind} />
+            {fields.map(([id, label, type, auto]) => (
+              <div key={id}>
+                <label htmlFor={id} className="mono mb-1.5 block text-xs tracking-[0.1em] text-[var(--muted-2)]">
+                  {label}
+                </label>
+                {type ? (
+                  <input id={id} name={id} type={type} autoComplete={auto} className="field h-12" aria-invalid={!!errors[id]} />
+                ) : (
+                  <textarea id={id} name={id} rows={4} className="field resize-y" aria-invalid={!!errors[id]} />
+                )}
+                {errors[id] && <p className="mt-1 text-sm text-red-400">{errors[id]}</p>}
+              </div>
+            ))}
+            <button type="submit" disabled={status === 'submitting'} className="btn primary self-start !px-7">
+              {status === 'submitting' ? 'Sending…' : 'Send ticket →'}
             </button>
-
-            <p role="status" aria-live="polite" className="min-h-[1.25rem] text-sm text-[var(--text-dim)]">
-              {status === 'success' && "Message sent! I'll get back to you soon."}
+            <p role="status" aria-live="polite" className="min-h-6 text-sm text-[var(--soft)]">
+              {status === 'success' && 'Message sent! I’ll get back to you soon.'}
               {status === 'error' && 'Something went wrong. Please try again or email me directly.'}
             </p>
           </form>
-        </Reveal>
+        </div>
+        <aside className="panel alt flex min-w-0 flex-[0_1_340px] flex-col gap-3.5 p-6">
+          <h2 className="kicker muted">Direct lines</h2>
+          {lines.map(([href, label]) => (
+            <a key={href} href={href} className="link break-words" {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+              {label}
+            </a>
+          ))}
+          <p className="border-t border-[var(--divider)] pt-3.5 text-sm text-[var(--soft)]">Email is the fastest way to reach me.</p>
+        </aside>
       </div>
     </div>
   )

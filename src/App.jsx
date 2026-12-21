@@ -1,109 +1,54 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
-import Navbar from './components/layout/Navbar'
-import Footer from './components/layout/Footer'
-import PageTransition from './components/layout/PageTransition'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import TopBar from './components/layout/TopBar'
+import Dock from './components/layout/Dock'
 import ChunkErrorBoundary from './components/layout/ChunkErrorBoundary'
+import Home from './pages/Home'
 
-// Route-level code splitting: each page (and anything heavy it pulls in,
-// e.g. ProjectDetail's syntax highlighter) only downloads when visited.
-const Home = lazy(() => import('./pages/Home'))
 const Work = lazy(() => import('./pages/Work'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const About = lazy(() => import('./pages/About'))
+const Stack = lazy(() => import('./pages/Stack'))
+const Experience = lazy(() => import('./pages/Experience'))
+const Wins = lazy(() => import('./pages/Wins'))
 const Lab = lazy(() => import('./pages/Lab'))
 const Contact = lazy(() => import('./pages/Contact'))
 
-function RouteFallback() {
-  return <div className="mx-auto max-w-[1140px] px-6 py-24 font-mono text-sm text-[var(--text-dim)]">Loading…</div>
-}
-
-function Layout() {
-  return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <ChunkErrorBoundary>
-          <Suspense fallback={<RouteFallback />}>
-            <Outlet />
-          </Suspense>
-        </ChunkErrorBoundary>
-      </main>
-      <Footer />
-    </div>
-  )
-}
-
 export default function App() {
-  const location = useLocation()
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [location.pathname])
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname])
 
-  // A successful render means we're not stuck in a chunk-load failure —
-  // reset so a future stale-chunk error (after the next deploy) can
-  // still trigger one auto-reload in this tab.
+  // A successful render means we are not stuck in a chunk-load failure.
   useEffect(() => {
     sessionStorage.removeItem('chunk-reload-attempted')
   }, [])
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route element={<Layout />}>
-          <Route
-            path="/"
-            element={
-              <PageTransition>
-                <Home />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/work"
-            element={
-              <PageTransition>
-                <Work />
-              </PageTransition>
-            }
-          />
-          <Route path="/work/classence-prep" element={<Navigate to="/work/classence" replace />} />
-          <Route
-            path="/work/:slug"
-            element={
-              <PageTransition>
-                <ProjectDetail />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/about"
-            element={
-              <PageTransition>
-                <About />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/lab"
-            element={
-              <PageTransition>
-                <Lab />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <PageTransition>
-                <Contact />
-              </PageTransition>
-            }
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <div className="flex min-h-screen flex-col">
+      <TopBar />
+      <main className="flex-1">
+        <ChunkErrorBoundary>
+          <Suspense fallback={<div className="wrap mono py-24 text-sm text-[var(--muted)]">Loading…</div>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/work" element={<Work />} />
+              <Route path="/work/classence-prep" element={<Navigate to="/work/classence" replace />} />
+              <Route path="/work/:slug" element={<ProjectDetail />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/about/stack" element={<Stack />} />
+              <Route path="/about/experience" element={<Experience />} />
+              <Route path="/about/wins" element={<Wins />} />
+              <Route path="/lab" element={<Lab />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </ChunkErrorBoundary>
+      </main>
+      <Dock />
+    </div>
   )
 }
