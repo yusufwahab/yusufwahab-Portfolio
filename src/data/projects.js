@@ -1,6 +1,4 @@
-// Real project data only. No invented metrics, dates, or outcomes —
-// gaps (e.g. missing screenshots, missing GitHub links) are left empty
-// rather than fabricated. See BUILD_SPEC.md §6 and §7.
+// Real project data only. No invented metrics, dates or outcomes.
 
 import classenceCover from '../assets/projects/classence/cover.webp'
 import avenzaCover from '../assets/projects/avenza/cover.webp'
@@ -27,24 +25,13 @@ import personaCover from '../assets/projects/persona/cover.webp'
 import swiftSettleCover from '../assets/projects/swift-settle/cover.webp'
 import rentstackCover from '../assets/projects/rentstack/cover.webp'
 
-// Category filters. The 'Mobile' capability filter is appended automatically
-// once any project carries the 'Mobile' capability chip (see FILTERS below).
-export const CATEGORIES = ['All', 'Realtime & Data', 'AI & ML', 'Fintech Infra', 'Web Platforms']
-
-// Capability chips shown on cards and detail pages.
-export const CAPABILITIES = ['AI', 'Frontend', 'Backend', 'Mobile']
-
 const img = (src, alt, width, height) => ({ src, alt, width, height })
 const logoResultcrest = { src: resultcrestLogo, width: 900, height: 450 }
 const logoCluequest = { src: cluequestLogo, width: 512, height: 512 }
 
-// Shared logo for Yabvil, shown on a white chip (not recoloured).
-// TODO(owner): Mobile slot: add a featured mobile project here (GafGas, the
-// Mastermind Network app, or another) with capabilities: ['Mobile', ...] and a
-// link or screenshots. Until then the Mobile filter stays hidden.
 
 
-// ── Flagship products (the first six in `order` feature on the home page) ──
+// ── Flagship products ──
 const flagshipProjects = [
   {
     slug: 'traxs',
@@ -86,23 +73,11 @@ const flagshipProjects = [
       '22 Lambda functions across a fully serverless AWS backend',
     ],
     gallery: [{ src: traxsCover, alt: 'Traxs Lagos mobility intelligence dashboard' }],
-    codeSnippet: {
-      language: 'yaml',
-      caption: 'Illustrative: EventBridge schedule pattern used for mobility snapshots',
-      code: `functions:
-  mobilitySnapshot:
-    handler: handlers/snapshot.run
-    events:
-      - schedule: rate(5 minutes)
-    environment:
-      TABLE_NAME: \${self:custom.snapshotsTable}`,
-    },
   },
   {
     slug: 'vera',
     capabilities: ['AI', 'Frontend', 'Backend'],
     whyItMatters: 'Fraud detection with consequences executed through real payment infrastructure.',
-    // TODO(owner): confirm the Thrive-In-Tech project was VERA
     awards: ['3rd Place and Digital Identity & Trust Excellence Award, Thrive-In-Tech 6.0 (Team Veltrix)'],
     name: 'VERA',
     tagline: 'AI-powered financial trust verification platform',
@@ -137,22 +112,10 @@ const flagshipProjects = [
       'Async job processing via Celery workers backed by Redis',
     ],
     gallery: [{ src: veraCover, alt: 'VERA financial trust verification platform' }],
-    codeSnippet: {
-      language: 'python',
-      caption: 'Illustrative: anomaly scoring shape used for entity trust scoring',
-      code: `from sklearn.ensemble import IsolationForest
-
-model = IsolationForest(contamination=0.05, random_state=42)
-model.fit(entity_feature_matrix)
-
-anomaly_score = model.decision_function(entity_features)
-is_flagged = model.predict(entity_features) == -1`,
-    },
   },
   {
     slug: 'voiceiq',
-    capabilities: [], // TODO(owner): confirm stack
-    name: 'VoiceIQ',
+    capabilities: [],    name: 'VoiceIQ',
     tagline: 'AI-powered churn intelligence platform',
     oneLiner: 'Turns realtime voice/WhatsApp/SMS conversations into explainable churn-risk signals with next-best-actions.',
     overview:
@@ -275,14 +238,12 @@ const addedProjects = [
     whyItMatters: 'Won a Thematic Award at Next Horizon 2026 and placed 2nd runner-up at the AI Startup Challenge 2026.',
     overview:
       'A voice-banking layer that banks plug into their app: speak a transfer, hear the bank-verified details back, approve with your fingerprint.',
-    liveUrl: null, // No live link: do not link the hackathon sandbox URL. TODO(owner): is there a live link?
-    githubUrl: 'https://github.com/HenryTech12/Avenza',
+    liveUrl: null,    githubUrl: 'https://github.com/HenryTech12/Avenza',
     status: 'In development',
     categories: ['Fintech Infra', 'AI & ML'],
     capabilities: ['AI', 'Backend', 'Frontend'],
     stackTags: ['FastAPI', 'Python', 'React', 'WebAuthn', 'Flutterwave'],
     hoverMetric: null,
-    // TODO(owner): add your own contribution to the role line.
     role: 'Team project (Team Forte) with Fakorode Henry and Adeyemi Muiz.',
     awards: [
       'Thematic Award, Next Horizon 2026',
@@ -338,8 +299,7 @@ const addedProjects = [
     overview:
       'A campus marketplace where students buy and sell food, fashion, gadgets and services, chat with sellers, and pay with protection: money is held until the buyer confirms.',
     liveUrl: 'https://kampustrade.com',
-    githubUrl: 'https://github.com/yusufwahab/campus-plug', // TODO(owner): repo is named campus-plug; consider renaming to kampus-trade
-    status: 'Live',
+    githubUrl: 'https://github.com/yusufwahab/campus-plug',    status: 'Live',
     categories: ['Web Platforms', 'Fintech Infra'],
     capabilities: ['Frontend', 'Backend'],
     stackTags: ['Next.js', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'Playwright'],
@@ -365,13 +325,12 @@ const addedProjects = [
     overview:
       'Adaptive exam prep for senior secondary school students preparing for national exams: it finds your weak topics from real past questions, teaches them with Rescue Quest, and tracks your progress topic by topic. Part of Yabvil.',
     liveUrl: 'https://classence.yabvil.com',
-    githubUrl: null, // old repos (classenceFrontend, classence-prep) described the superseded versions; TODO(owner): add the current repo if public
+    githubUrl: null,
     status: 'Live',
     categories: ['Web Platforms', 'AI & ML'],
     capabilities: ['Frontend', 'Backend', 'AI'],
     stackTags: ['React', 'JavaScript', 'Tailwind CSS', 'Node.js'],
     hoverMetric: null,
-    // TODO(owner): no user numbers or payment claims until supplied.
     role: 'Founder and technical lead.',
     partOf: 'yabvil',
     awards: ['Semi-finalist (top 14), Kola Adesina DARE Nigeria Innovation Challenge, NGM Conference 5.0, October 2026'],
@@ -426,9 +385,7 @@ const addedProjects = [
     githubUrl: null,
     status: 'Live',
     categories: ['Web Platforms'],
-    capabilities: [], // TODO(owner): confirm stack, then set capability chips
-    stackTags: [], // TODO(owner): stack not supplied
-    hoverMetric: null,
+    capabilities: [],    stackTags: [],    hoverMetric: null,
     partOf: 'yabvil',
     logo: { ...logoResultcrest, alt: 'ResultCrest logo' },
     architecture: [],
@@ -452,9 +409,7 @@ const addedProjects = [
     githubUrl: null,
     status: 'Live',
     categories: ['Web Platforms', 'Realtime & Data'],
-    capabilities: [], // TODO(owner): confirm stack, then set capability chips
-    stackTags: [], // TODO(owner): stack not supplied
-    hoverMetric: null,
+    capabilities: [],    stackTags: [],    hoverMetric: null,
     partOf: 'yabvil',
     logo: { ...logoCluequest, alt: 'ClueQuest logo' },
     architecture: [],
@@ -478,9 +433,7 @@ const addedProjects = [
     githubUrl: 'https://github.com/yusufwahab/SoilGuard',
     status: 'Live',
     categories: ['Realtime & Data', 'AI & ML'],
-    capabilities: [], // TODO(owner): role and confirmed capabilities
-    // Stack taken from the public repo (package.json, backend/package.json, supabase/schema.sql, esp-code/).
-    stackTags: ['React', 'Vite', 'Tailwind CSS', 'Recharts', 'Supabase', 'Node.js', 'Express', 'ESP32'],
+    capabilities: [],    stackTags: ['React', 'Vite', 'Tailwind CSS', 'Recharts', 'Supabase', 'Node.js', 'Express', 'ESP32'],
     hoverMetric: null,
     architecture: [],
     highlights: [
@@ -496,8 +449,7 @@ const addedProjects = [
 const otherProjects = [
   {
     slug: 'agronova',
-    capabilities: [], // TODO(owner): confirm stack; is this the same project as SoilGuard?
-    name: 'AgroNova',
+    capabilities: [],    name: 'AgroNova',
     tagline: 'AI Farm Management',
     oneLiner: 'Agricultural intelligence platform combining AI pest detection, weather forecasting, and yield analytics.',
     overview:
@@ -521,8 +473,7 @@ const otherProjects = [
   },
   {
     slug: 'trustbridge',
-    capabilities: [], // TODO(owner): confirm stack
-    name: 'TrustBridge',
+    capabilities: [],    name: 'TrustBridge',
     tagline: 'Data Access Platform',
     oneLiner: 'Lets users monitor and control how companies use their personal data.',
     overview:
@@ -598,55 +549,94 @@ const otherProjects = [
   },
 ]
 
-// Display order, strongest first. The first six feature on the home page.
+// Display order, strongest first.
 const ORDER = [
-  'avenza',
-  'beta',
-  'kampus-trade',
-  'classence',
-  'voxcare',
-  'vera',
-  'persona',
-  'traxs',
-  'swift-settle',
-  'rentstack',
-  'resultcrest',
-  'cluequest',
-  'soilguard',
-  'voiceiq',
-  'trustbridge',
-  'agronova',
-  'linear-recreation',
-  'weather-app',
+  'avenza', 'beta', 'kampus-trade', 'classence', 'voxcare', 'vera', 'persona', 'traxs', 'swift-settle',
+  'rentstack', 'resultcrest', 'cluequest', 'soilguard', 'voiceiq', 'trustbridge', 'agronova',
+  'linear-recreation', 'weather-app',
 ]
-const FEATURED_COUNT = 6
+
+export const FILTERS = ['All', 'Fintech', 'AI and voice', 'Education', 'Live', 'Hackathon']
+
+// Per-project presentation: filter tags, the one-line summary and the proof shown on the service map.
+const view = {
+  avenza: {
+    tags: ['Fintech', 'AI and voice'],
+    what: 'Voice banking: speak a transfer, approve it with a fingerprint.',
+    proof: '415 tests · Thematic Award',
+    summary: 'Voice banking you can trust. Speak a transfer, approve it with your fingerprint, and every action is written to a tamper-evident log.',
+    chips: ['Team Forte', 'Thematic Award · Next Horizon 2026', '2nd runner-up · AI Startup Challenge 2026', 'Top 10 · Access Youth Tech Forge 2026'],
+    metrics: [['415', 'Tests'], ['WebAuthn', 'Fingerprint approval'], ['Hash-chained', 'Audit log'], ['Flutterwave v4', 'Payments adapter']],
+    flow: [
+      ['Speak', 'The user says the transfer out loud.'],
+      ['Approve', 'A WebAuthn fingerprint confirms it is really them.'],
+      ['Move money', 'A Flutterwave v4 adapter carries the payment.'],
+      ['Record', 'Each step is added to a hash-chained audit log.'],
+    ],
+    decisions: [
+      'Money movement sits behind an adapter, so the payment provider can change without touching the rest.',
+      'The audit log is hash-chained, so any edit to history is detectable.',
+      'A spoken command can never move money on its own: a fingerprint approval is required before any payment is sent.',
+    ],
+    team: 'Forte, with Fakorode Henry and Adeyemi Muiz',
+  },
+  beta: {
+    tags: ['AI and voice', 'Live'],
+    what: 'A voice-first business manager for Nigerian informal traders.',
+    proof: '10-trader market pilot',
+    metrics: [['10', 'Traders in pilot'], ['4', 'Languages'], ['N-ATLAS', 'Speech models']],
+  },
+  'kampus-trade': {
+    tags: ['Fintech', 'Live'],
+    what: 'A campus marketplace where payments are held in escrow.',
+    proof: '19 migrations · escrow ledger',
+    metrics: [['19', 'Database migrations'], ['Escrow', 'Append-only ledger'], ['Kobo', 'Integer money'], ['CI', 'On every change']],
+  },
+  classence: {
+    tags: ['Education', 'Live'],
+    what: 'Adaptive exam prep for senior secondary students preparing for national exams.',
+    proof: 'Founder project',
+    metrics: [['BKT', 'Mastery tracking'], ['30', 'Players per room'], ['4', 'Exams covered']],
+  },
+  voxcare: {
+    tags: ['AI and voice', 'Live'],
+    what: 'Healthcare access for Deaf and speech-impaired people.',
+    proof: 'Top 5 · AMSUL Ideathon',
+  },
+  vera: {
+    tags: ['Fintech', 'Hackathon'],
+    badge: 'Hackathon',
+    what: 'Fraud detection built with Team Veltrix at Thrive-In-Tech 6.0.',
+    proof: '3rd place · Thrive-In-Tech',
+    whyItMatters: null,
+  },
+  persona: { tags: ['Hackathon', 'Live'], proof: 'Data & AI Summit Hackathon 3.0' },
+  traxs: { tags: ['Live'], proof: '22 Lambda functions · 6 tables', metrics: [['22', 'Lambda functions'], ['6', 'DynamoDB tables']] },
+  'swift-settle': { tags: ['Fintech', 'Live'], proof: 'Instant settlement on Nomba' },
+  rentstack: { tags: ['Fintech', 'Live'], proof: 'Virtual account per tenant' },
+  resultcrest: { tags: ['Education', 'Live'], proof: 'Multi-school report cards' },
+  cluequest: { tags: ['Education', 'Live'], proof: 'Live rooms of up to 150', metrics: [['150', 'Players per live room']] },
+  soilguard: { tags: ['Live'], proof: 'ESP32 sensors · AI analysis' },
+  voiceiq: { tags: ['AI and voice', 'Hackathon', 'Live'], proof: 'AI4Telco Hackathon' },
+  trustbridge: { tags: ['Live'], proof: 'Personal data controls' },
+  agronova: { tags: ['Live'], proof: 'Pest detection · yield analytics' },
+  'linear-recreation': { tags: ['Live'], proof: 'Front-end recreation' },
+  'weather-app': { tags: ['Live'], proof: 'Public weather API' },
+}
 
 const all = [...addedProjects, ...flagshipProjects, ...otherProjects]
-export const projects = ORDER.map((slug, i) => {
+export const projects = ORDER.map((slug) => {
   const p = all.find((x) => x.slug === slug)
   if (!p) throw new Error(`projects: missing slug ${slug}`)
-  return { ...p, capabilities: p.capabilities ?? [], featured: i < FEATURED_COUNT, cover: p.gallery[0] }
+  const merged = { what: p.oneLiner, summary: p.oneLiner, ...p, ...view[slug] }
+  return { ...merged, cover: { ...p.gallery[0], alt: `${p.name} interface` } }
 })
 
-export const liveProjectCount = projects.filter((p) => p.status === 'Live').length
+export const mainProjects = projects.filter((p) => !p.earlier)
+export const liveProjectCount = mainProjects.filter((p) => p.status === 'Live').length
 
-// Filters that actually have projects behind them.
-export const FILTERS = [
-  ...CATEGORIES.filter((c) => c === 'All' || projects.some((p) => p.categories.includes(c))),
-  ...(projects.some((p) => p.capabilities.includes('Mobile')) ? ['Mobile'] : []),
-]
-
-export function matchesFilter(project, filter) {
-  return filter === 'All' || project.categories.includes(filter) || project.capabilities.includes(filter)
-}
-
-export function getProjectBySlug(slug) {
-  return projects.find((p) => p.slug === slug)
-}
-
-export function getAdjacentProjects(slug) {
-  const idx = projects.findIndex((p) => p.slug === slug)
-  const previous = idx > 0 ? projects[idx - 1] : projects[projects.length - 1]
-  const nextProject = idx < projects.length - 1 ? projects[idx + 1] : projects[0]
-  return { previous, next: nextProject }
+export function statusOf(p) {
+  if (p.badge) return { label: p.badge, color: 'var(--blue)' }
+  if (p.status === 'Live') return { label: 'Live', color: 'var(--green)' }
+  return { label: p.status, color: 'var(--amber)' }
 }
