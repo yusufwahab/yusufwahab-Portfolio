@@ -66,7 +66,7 @@ export default function Home() {
             width={profile.photo.width}
             height={profile.photo.height}
             fetchPriority="high"
-            className="absolute inset-x-0 top-0 -z-20 h-[380px] w-full object-cover object-[center_15%] md:inset-y-0 md:right-0 md:bottom-auto md:left-auto md:h-[108%] md:w-[46%] md:!max-w-none"
+            className="absolute inset-x-0 top-0 -z-20 h-[380px] w-full object-cover object-[center_15%] md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[46%] md:!max-w-none"
           />
           <div aria-hidden="true" className="hero-fade absolute inset-0 -z-10 md:!max-w-none" />
           <p className="mono text-[11.5px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER</p>
