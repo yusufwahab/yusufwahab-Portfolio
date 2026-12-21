@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import TopBar from './components/layout/TopBar'
 import Dock from './components/layout/Dock'
+import Footer from './components/layout/Footer'
 import ChunkErrorBoundary from './components/layout/ChunkErrorBoundary'
 import Home from './pages/Home'
 
@@ -48,6 +49,7 @@ export default function App() {
           </Suspense>
         </ChunkErrorBoundary>
       </main>
+      <Footer />
       <Dock />
     </div>
   )

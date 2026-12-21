@@ -19,10 +19,10 @@ function Section({ title, children }) {
 
 function Log({ title, lines }) {
   return (
-    <section className="panel flex flex-col gap-3 p-6">
+    <section className="panel flex flex-col gap-3 p-4 md:p-4">
       <h2 className="kicker">{title}</h2>
       {lines.map((line) => (
-        <p key={line} className="text-[15px] text-[var(--body)]">
+        <p key={line} className="text-sm text-[var(--body)]">
           <span className="mono text-[var(--amber)]">&gt;</span> {line}
         </p>
       ))}
@@ -51,18 +51,18 @@ export default function ProjectDetail() {
 
   return (
     <div className="wrap">
-      <div className="flex flex-wrap items-stretch gap-10 pt-11 pb-6">
+      <div className="flex flex-wrap items-stretch gap-4 md:p-4 pt-7 pb-4 md:gap-10">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col justify-center gap-4">
           <p className="kicker" style={{ color: status.color }}>
             Case file {String(projects.indexOf(project) + 1).padStart(2, '0')} · {status.label}
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <h1 className="title" style={{ fontSize: 'clamp(38px, 6vw, 64px)' }}>
+            <h1 className="title" style={{ fontSize: 'clamp(30px, 4.6vw, 48px)' }}>
               {project.name}
             </h1>
             <LogoChip logo={project.logo} />
           </div>
-          <p className="max-w-[620px] text-xl leading-snug text-[var(--body)]">{project.summary}</p>
+          <p className="max-w-[620px] text-base leading-snug md:text-lg text-[var(--body)]">{project.summary}</p>
           {project.whyItMatters && <p className="max-w-[620px] text-[var(--soft)]">{project.whyItMatters}</p>}
           {chips.length > 0 && (
             <ul className="flex flex-wrap gap-2.5">
@@ -79,15 +79,15 @@ export default function ProjectDetail() {
           alt={project.cover.alt}
           width={project.cover.width ?? 1600}
           height={project.cover.height ?? 900}
-          className="h-[240px] w-full min-w-0 flex-[1_1_340px] rounded-2xl border border-[var(--border)] object-cover object-top md:h-[320px] md:w-auto"
+          className="h-48 w-full min-w-0 flex-[1_1_340px] rounded-2xl border border-[var(--border)] object-cover object-top md:h-72 md:w-auto"
         />
       </div>
 
       {project.metrics && (
-        <ul className="flex flex-wrap gap-4 py-2">
+        <ul className="grid grid-cols-2 gap-2.5 py-2 md:flex md:flex-wrap">
           {project.metrics.map(([value, label]) => (
-            <li key={label} className="panel flex-[1_1_200px] px-5 py-[18px]">
-              <div className="text-[26px] font-semibold text-[var(--amber)]">{value}</div>
+            <li key={label} className="panel px-4 py-3 md:flex-[1_1_180px]">
+              <div className="text-xl font-semibold text-[var(--amber)]">{value}</div>
               <div className="mono pt-1.5 text-xs tracking-[0.1em] text-[var(--muted)] uppercase">{label}</div>
             </li>
           ))}
@@ -104,9 +104,9 @@ export default function ProjectDetail() {
                     <span className="rotate-90 md:rotate-0">→</span>
                   </li>
                 )}
-                <li className="panel alt flex flex-1 flex-col gap-2 p-5">
+                <li className="panel alt flex flex-1 flex-col gap-2 p-4">
                   <span className="mono text-xs text-[var(--amber)]">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[22px] font-semibold">{name}</span>
+                  <span className="text-base font-semibold">{name}</span>
                   <span className="text-sm text-[var(--soft)]">{text}</span>
                 </li>
               </Fragment>
@@ -115,11 +115,11 @@ export default function ProjectDetail() {
         </Section>
       )}
 
-      <div className="flex flex-wrap items-start gap-6 py-4">
+      <div className="flex flex-wrap items-start gap-4 md:p-4 py-4">
         <div className="flex min-w-0 flex-[1_1_400px] flex-col">
           {project.decisions ? <Log title="Decisions log" lines={project.decisions} /> : <Log title="Highlights" lines={project.highlights} />}
         </div>
-        <section className="panel flex min-w-0 flex-[1_1_320px] flex-col gap-3 p-6 text-sm">
+        <section className="panel flex min-w-0 flex-[1_1_320px] flex-col gap-3 p-4 md:p-4 text-sm">
           <h2 className="kicker muted">File</h2>
           <dl className="flex flex-col gap-3">
             {project.team && <FileRow label="Team">{project.team}</FileRow>}
@@ -162,13 +162,13 @@ export default function ProjectDetail() {
       )}
 
       <nav aria-label="Case files" className="flex flex-wrap gap-4 pt-6">
-        <Link to="/work" className="card-link flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--border-2)] p-5">
+        <Link to="/work" className="card-link flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--border-2)] p-4">
           <span className="mono text-xs tracking-[0.12em] text-[var(--muted)]">← BACK</span>
-          <span className="text-[22px] font-semibold">All services</span>
+          <span className="text-base font-semibold">All services</span>
         </Link>
-        <Link to={`/work/${next.slug}`} className="flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--amber)] p-5 text-right">
+        <Link to={`/work/${next.slug}`} className="flex flex-[1_1_280px] flex-col gap-1.5 rounded-[14px] border border-[var(--amber)] p-4 text-right">
           <span className="mono text-xs tracking-[0.12em] text-[var(--amber)]">NEXT CASE FILE →</span>
-          <span className="text-[22px] font-semibold">{next.name}</span>
+          <span className="text-base font-semibold">{next.name}</span>
         </Link>
       </nav>
     </div>

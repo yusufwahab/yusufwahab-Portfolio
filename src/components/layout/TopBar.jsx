@@ -16,7 +16,7 @@ export default function TopBar() {
 
   return (
     <header className="border-b border-[var(--divider)]">
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5">
+      <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3.5">
         <nav aria-label="Breadcrumb" className="mono text-sm break-all">
           <Link to="/" className="text-[var(--amber)]">
             abdulwahab@lagos

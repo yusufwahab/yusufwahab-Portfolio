@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { liveProjectCount, mainProjects } from '../data/projects'
 import { awards } from '../data/wins'
 import { profile } from '../data/profile'
+import PageHeader from '../components/ui/PageHeader'
 
 const COMMANDS = [
   { name: 'whoami', lines: [`${profile.name}, ${profile.role}`, 'Full-stack, web, mobile and applied AI', `${profile.location}. Building since ${profile.since}.`], more: 'Read the README', to: '/about' },
@@ -23,18 +24,16 @@ export default function Lab() {
 
   return (
     <div className="wrap">
-      <div className="flex flex-col gap-3.5 pt-11 pb-4">
-        <p className="kicker">Lab · a console for the curious</p>
-        <h1 className="title">Run a command. Get the facts.</h1>
-        <div className="flex flex-wrap gap-2.5 pt-1" role="group" aria-label="Commands">
+      <PageHeader kicker="Lab · a console for the curious" title="Run a command. Get the facts." />
+      <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--deep)]">
+        <div className="scroller flex gap-1.5 border-b border-[var(--border)] bg-[var(--panel)] p-2.5" role="group" aria-label="Commands">
           {COMMANDS.map((c, i) => (
-            <button key={c.name} type="button" className="pick mono !rounded-lg" aria-pressed={i === index} onClick={() => setIndex(i)}>
+            <button key={c.name} type="button" className="pick mono shrink-0 !rounded-lg" aria-pressed={i === index} onClick={() => setIndex(i)}>
               {c.name}
             </button>
           ))}
         </div>
-      </div>
-      <div className="mono flex min-h-[300px] min-w-0 flex-col gap-2 rounded-[14px] border border-[var(--border)] bg-[var(--deep)] p-6 text-sm" aria-live="polite">
+        <div className="mono flex min-h-[240px] min-w-0 flex-col gap-1.5 p-4 text-[12.5px] md:p-5" aria-live="polite">
         <p className="mb-1 break-all text-[var(--amber)]">abdulwahab@lagos:~$ {cmd.name}</p>
         {cmd.lines.map((l) => (
           <p key={l} className="whitespace-pre-wrap break-words text-[var(--body)]">
@@ -44,6 +43,7 @@ export default function Lab() {
         <Link to={cmd.to} className="link mt-2 w-fit text-[13px]">
           {cmd.more} →
         </Link>
+        </div>
       </div>
     </div>
   )

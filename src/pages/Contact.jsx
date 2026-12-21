@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { profile } from '../data/profile'
+import { socials } from '../data/socials'
+import { SocialIcon } from '../components/ui/Socials'
 
 const KINDS = ['Role', 'Project', 'Just saying hi']
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqegljaj'
@@ -45,14 +47,6 @@ export default function Contact() {
     }
   }
 
-  const lines = [
-    [`mailto:${profile.email}`, `Email · ${profile.email}`],
-    [profile.github, 'GitHub · yusufwahab'],
-    [profile.linkedin, 'LinkedIn · Abdulwahab Yusuf'],
-    [profile.twitter, 'X · abdulwahab2504'],
-    [profile.whatsapp, 'WhatsApp'],
-    [profile.resumeUrl, 'Résumé PDF'],
-  ]
   const fields = [
     ['name', 'NAME', 'text', 'name'],
     ['email', 'EMAIL', 'email', 'email'],
@@ -61,7 +55,7 @@ export default function Contact() {
 
   return (
     <div className="wrap">
-      <div className="flex flex-wrap items-start gap-12 pt-11 pb-6">
+      <div className="flex flex-wrap items-start gap-6 pt-7 pb-4 md:gap-12">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
           <p className="kicker">Open a ticket</p>
           <h1 className="title">Have something that needs to ship?</h1>
@@ -80,9 +74,9 @@ export default function Contact() {
                   {label}
                 </label>
                 {type ? (
-                  <input id={id} name={id} type={type} autoComplete={auto} className="field h-12" aria-invalid={!!errors[id]} />
+                  <input id={id} name={id} type={type} autoComplete={auto} className="field h-10" aria-invalid={!!errors[id]} />
                 ) : (
-                  <textarea id={id} name={id} rows={4} className="field resize-y" aria-invalid={!!errors[id]} />
+                  <textarea id={id} name={id} rows={3} className="field resize-y" aria-invalid={!!errors[id]} />
                 )}
                 {errors[id] && <p className="mt-1 text-sm text-red-400">{errors[id]}</p>}
               </div>
@@ -96,13 +90,22 @@ export default function Contact() {
             </p>
           </form>
         </div>
-        <aside className="panel alt flex min-w-0 flex-[0_1_340px] flex-col gap-3.5 p-6">
+        <aside className="panel alt flex min-w-0 flex-[1_1_280px] flex-col gap-3 p-4 md:max-w-[340px] md:p-5">
           <h2 className="kicker muted">Direct lines</h2>
-          {lines.map(([href, label]) => (
-            <a key={href} href={href} className="link break-words" {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-              {label}
+          {socials.map((s) => (
+            <a key={s.icon} href={s.href} className="group flex items-center gap-3" {...(s.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span className="icon-btn group-hover:border-[var(--amber)]">
+                <SocialIcon name={s.icon} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium group-hover:text-[var(--amber)]">{s.label}</span>
+                <span className="block text-xs break-words text-[var(--muted)]">{s.handle}</span>
+              </span>
             </a>
           ))}
+          <a href={profile.resumeUrl} target="_blank" rel="noopener" className="btn">
+            Download CV
+          </a>
           <p className="border-t border-[var(--divider)] pt-3.5 text-sm text-[var(--soft)]">Email is the fastest way to reach me.</p>
         </aside>
       </div>

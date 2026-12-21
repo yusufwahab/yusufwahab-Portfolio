@@ -90,12 +90,12 @@ body {
   .title {
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 1.06;
-    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.1;
+    font-size: clamp(26px, 3.6vw, 40px);
     text-wrap: balance;
   }
   .title.sm {
-    font-size: clamp(30px, 4vw, 44px);
+    font-size: clamp(24px, 3vw, 34px);
   }
   .panel {
     background: var(--panel);
@@ -116,11 +116,11 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 48px;
-    padding: 0 24px;
+    min-height: 40px;
+    padding: 0 18px;
     border-radius: 8px;
     border: 1px solid var(--border-3);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--strong);
   }
@@ -145,10 +145,10 @@ body {
     background: var(--panel);
     border: 1px solid var(--border-3);
     color: var(--strong);
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 34px;
+    padding: 0 14px;
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
   }
   .pick[aria-pressed="true"] {
@@ -162,28 +162,14 @@ body {
   .pick[aria-pressed="true"] .sub {
     color: #3a2a08;
   }
-  .pick.row {
-    border-radius: 12px;
-    border-color: var(--border);
-    text-align: left;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    min-height: 64px;
-  }
-  .pick.row[aria-pressed="true"] {
-    border-color: var(--amber);
-  }
   .chip {
     display: inline-flex;
     align-items: center;
     border: 1px solid var(--border-3);
     border-radius: 999px;
-    padding: 8px 14px;
+    padding: 5px 11px;
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
   .chip.amber {
     border-color: var(--amber);
@@ -193,12 +179,12 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 32px;
-    padding: 0 12px 0 9px;
+    min-height: 28px;
+    padding: 0 10px 0 8px;
     background: var(--panel-2);
     border: 1px solid var(--border-2);
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .link {
     color: var(--amber);
@@ -215,12 +201,74 @@ body {
     font-size: 16px;
     padding: 12px 14px;
   }
+  .row-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 9px 13px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    line-height: 1.45;
+  }
+  .row-btn[aria-pressed="true"] {
+    border-color: var(--amber);
+    background: color-mix(in srgb, var(--amber) 10%, var(--panel));
+  }
+  .icon-btn {
+    display: inline-flex;
+    height: 36px;
+    width: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--border-3);
+    color: var(--strong);
+  }
+  .icon-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .icon-btn.solid {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--on-amber);
+  }
+  .equaliser {
+    display: flex;
+    height: 20px;
+    align-items: center;
+    gap: 2px;
+  }
+  .equaliser i {
+    width: 3px;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--border-3);
+  }
+  .equaliser.on i {
+    background: var(--amber);
+    animation: bar 0.8s ease-in-out infinite alternate;
+  }
+  .scroller {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .ring-pulse {
     position: absolute;
     inset: -5px;
     border-radius: 50%;
     border: 2px solid var(--amber);
     animation: ring 1.8s ease-out infinite;
+  }
+}
+
+@keyframes bar {
+  to {
+    height: 20px;
   }
 }
 

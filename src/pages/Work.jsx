@@ -2,35 +2,36 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FILTERS, projects, statusOf } from '../data/projects'
 import LogoTags from '../components/ui/LogoTag'
+import PageHeader from '../components/ui/PageHeader'
 
-function Row({ project }) {
+const GRID = 'grid gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3'
+
+// A thumbnail row on phones, a card from tablet up.
+function Card({ project }) {
   const status = statusOf(project)
   return (
-    <Link
-      to={`/work/${project.slug}`}
-      className="flex flex-wrap items-center gap-4 border-t border-[var(--border)] px-1 py-[18px] hover:bg-[var(--panel)]"
-    >
-      <span className="mono flex flex-[0_0_150px] items-center gap-2 text-xs tracking-[0.08em] uppercase" style={{ color: status.color }}>
-        <span className="h-2 w-2 rounded-full" style={{ background: status.color }} />
-        {status.label}
+    <Link to={`/work/${project.slug}`} className="panel card-link flex gap-3 overflow-hidden !rounded-xl p-2.5 sm:flex-col sm:gap-0 sm:p-0">
+      <img
+        src={project.cover.src}
+        alt={project.cover.alt}
+        width={project.cover.width ?? 1600}
+        height={project.cover.height ?? 900}
+        loading="lazy"
+        decoding="async"
+        className="h-16 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-full sm:rounded-none"
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5 sm:p-3.5">
+        <span className="flex items-center justify-between gap-2">
+          <span className="text-[15px] font-semibold sm:text-base">{project.name}</span>
+          <span className="mono flex shrink-0 items-center gap-1.5 text-[10px] tracking-[0.08em] uppercase" style={{ color: status.color }}>
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.color }} />
+            {status.label}
+          </span>
+        </span>
+        <span className="line-clamp-2 text-[12.5px] leading-snug text-[var(--soft)]">{project.what}</span>
+        <LogoTags names={project.stackTags.slice(0, 3)} size={12} className="hidden sm:flex" />
+        <span className="mono mt-auto pt-1 text-[11px] leading-snug text-[var(--amber)]">{project.proof} →</span>
       </span>
-      <span className="flex flex-[1_1_200px] items-center gap-3 text-2xl font-semibold">
-        <img
-          src={project.cover.src}
-          alt={project.cover.alt}
-          width={project.cover.width ?? 1600}
-          height={project.cover.height ?? 900}
-          loading="lazy"
-          decoding="async"
-          className="h-10 w-16 shrink-0 rounded-md border border-[var(--border)] object-cover object-top"
-        />
-        {project.name}
-      </span>
-      <span className="flex flex-[2_1_320px] flex-col gap-2 text-[15px] leading-normal text-[var(--soft)]">
-        {project.what}
-        <LogoTags names={project.stackTags.slice(0, 4)} size={14} />
-      </span>
-      <span className="mono flex-[1_1_180px] text-[12.5px] leading-normal text-[var(--amber)]">{project.proof} →</span>
     </Link>
   )
 }
@@ -43,42 +44,33 @@ export default function Work() {
 
   return (
     <div className="wrap">
-      <div className="flex flex-col gap-4 pt-11 pb-2">
-        <p className="kicker">Service map</p>
-        <h1 className="title max-w-[820px]">Everything I have shipped, and what is running.</h1>
-        <p className="max-w-[640px] text-[17px] text-[var(--soft)]">
-          Filter by what it does. Open any row for the case file: what it is, how it is built, and what it proves.
-        </p>
-        <div className="flex flex-wrap gap-2 pt-1.5" role="group" aria-label="Filter projects">
+      <PageHeader kicker="Service map" title="Everything I have shipped, and what is running.">
+        <p className="max-w-[640px] text-sm text-[var(--soft)]">Filter by what it does. Open any card for the case file.</p>
+        <div className="scroller flex gap-1.5 pt-1.5" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
-            <button key={f} type="button" className="pick" aria-pressed={f === filter} onClick={() => setFilter(f)}>
+            <button key={f} type="button" className="pick shrink-0" aria-pressed={f === filter} onClick={() => setFilter(f)}>
               {f}
             </button>
           ))}
         </div>
-      </div>
+      </PageHeader>
 
-      <div className="pt-4">
-        <div className="mono hidden flex-wrap gap-4 px-1 pb-2.5 text-[11.5px] tracking-[0.12em] text-[var(--muted)] md:flex" aria-hidden="true">
-          <span className="flex-[0_0_150px]">STATUS</span>
-          <span className="flex-[1_1_200px]">SERVICE</span>
-          <span className="flex-[2_1_320px]">WHAT IT DOES</span>
-          <span className="flex-[1_1_180px]">PROOF</span>
-        </div>
+      <div className={`${GRID} pt-4`}>
         {rows.map((p) => (
-          <Row key={p.slug} project={p} />
+          <Card key={p.slug} project={p} />
         ))}
-        <div className="border-t border-[var(--border)]" />
       </div>
 
       {earlier.length > 0 && (
-        <details className="mt-6">
+        <details className="mt-5">
           <summary className="mono cursor-pointer py-2 text-xs tracking-[0.12em] text-[var(--muted)] uppercase">
             Earlier work ({earlier.length})
           </summary>
-          {earlier.map((p) => (
-            <Row key={p.slug} project={p} />
-          ))}
+          <div className={`${GRID} pt-2`}>
+            {earlier.map((p) => (
+              <Card key={p.slug} project={p} />
+            ))}
+          </div>
         </details>
       )}
 
