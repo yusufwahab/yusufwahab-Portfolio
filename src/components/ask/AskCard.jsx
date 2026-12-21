@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom'
 import Mic from '../ui/Mic'
 import { profile } from '../../data/profile'
 
-const PRIVACY = 'Voice questions are sent for transcription and are not stored. Typed questions stay in your browser.'
 const STATUS = { idle: 'Ask me anything', listening: 'Listening… tap the mic when done', thinking: 'One moment…', answer: 'In my own voice' }
 
 const ICONS = {
@@ -155,7 +154,6 @@ export default function AskCard({ ask, questions, onAsk, onReplayIntro }) {
             <Mic size={18} />
           </button>
         </form>
-        <p className="text-[11px] leading-snug text-[var(--muted)]">{PRIVACY}</p>
         <p className="sr-only" aria-live="polite">
           {answered ? ask.result.answer : state === 'idle' ? '' : STATUS[state]}
         </p>

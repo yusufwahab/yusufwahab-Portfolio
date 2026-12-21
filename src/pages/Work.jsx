@@ -44,7 +44,7 @@ export default function Work() {
 
   return (
     <div className="wrap">
-      <PageHeader kicker="Service map" title="Everything I have shipped, and what is running.">
+      <PageHeader kicker="Service map" title="Selected projects, and the problems they solve.">
         <p className="max-w-[640px] text-sm text-[var(--soft)]">Filter by what it does. Open any card for the case file.</p>
         <div className="scroller flex gap-1.5 pt-1.5" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
