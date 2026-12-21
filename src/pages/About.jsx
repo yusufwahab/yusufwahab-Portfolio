@@ -38,6 +38,10 @@ export default function About() {
               fintech, education, health, agriculture, telecoms and real estate, taking ideas from first architecture to working, real-world
               solutions.
             </p>
+            <p className="max-w-[640px] text-[17px] text-[var(--body)]">
+              Alongside my degree at UNILAG, I learnt software through Frontend Masters, Python at NitHub, software engineering, data
+              structures, algorithms and system design at HatchDev, and courses on Coursera, freeCodeCamp and Scrimba.
+            </p>
           </div>
           <div className="panel alt w-full overflow-hidden sm:w-[320px]">
             <img

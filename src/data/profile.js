@@ -27,7 +27,7 @@ export const experience = [
     points: [
       'Led the technical vision, architecture and operational strategy for a scalable, adaptive learning platform.',
       'Coordinated volunteer developers and contributors while keeping code quality high.',
-      'Built ResultCrest, a multi-school results and report-card platform used by schools, and ClueQuest, a quiz and CBT platform.',
+      'Built ResultCrest, a multi-school results and report-card platform used by schools, and ClueQuest, a quiz and CBT platform, alongside Classence, an adaptive exam-prep platform.',
     ],
   },
   {

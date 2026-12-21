@@ -1,122 +1,108 @@
 {
- "fallback": "I don't have that one yet. Email me at yabvil25@gmail.com and I'll answer you directly.",
+ "fallback": "That's one I would love to answer personally. Leave me a message in the contact section, send me an email, or text me on WhatsApp. In the meantime, feel free to ask about my products or my wins.",
  "fallback_links": [
   [
-   "Contact",
+   "Email me",
+   "mailto:yabvil25@gmail.com"
+  ],
+  [
+   "WhatsApp",
+   "https://wa.me/message/2LCRAVINZ3PNI1"
+  ],
+  [
+   "Leave a message",
    "/contact"
   ]
  ],
+ "fallback_audio": [
+  "/voice/general.m4a"
+ ],
  "facts": [
   {
-   "id": "who",
+   "id": "classence",
    "keywords": [
-    "who are you",
-    "introduce",
-    "yourself",
-    "about you",
-    "tell me about",
-    "abdulwahab",
-    "who is"
+    "classence",
+    "classense",
+    "class ence",
+    "exam prep",
+    "adaptive learning",
+    "rescue quest",
+    "exam"
    ],
-   "answer": "I'm Abdulwahab Yusuf, an AI software engineer in Lagos, Nigeria. I build full-stack systems, mobile apps and applied AI, and I've been building since 2022.",
+   "answer": "Classence is an adaptive exam preparation platform for senior secondary school students who are preparing for national exams. It finds their weak topics using real past questions, teaches them, and then tracks their progress.",
+   "audio": [
+    "/voice/classence.m4a"
+   ],
    "links": [
     [
-     "About",
-     "/about"
+     "Classence case file",
+     "/work/classence"
     ]
    ]
   },
   {
-   "id": "available",
+   "id": "resultcrest",
    "keywords": [
-    "available",
-    "hire",
-    "hiring",
-    "job",
-    "role",
-    "open to work",
-    "opportunity",
-    "opportunities",
-    "recruit",
-    "freelance"
+    "resultcrest",
+    "result crest",
+    "report card",
+    "report cards",
+    "school results"
    ],
-   "answer": "Yes, I'm open to AI and software engineering roles. The fastest way to reach me is email at yabvil25@gmail.com, or open a ticket on the Contact page.",
+   "answer": "ResultCrest is a results and report card platform. It serves multiple schools and makes managing results much simpler.",
+   "audio": [
+    "/voice/resultcrest.m4a"
+   ],
    "links": [
     [
-     "Contact",
-     "/contact"
+     "ResultCrest case file",
+     "/work/resultcrest"
     ]
    ]
   },
   {
-   "id": "location",
+   "id": "cluequest",
    "keywords": [
-    "where do you live",
-    "where are you based",
-    "based",
-    "location",
-    "live",
-    "lagos",
-    "nigeria",
-    "country",
-    "where you from",
-    "where"
+    "cluequest",
+    "clue quest",
+    "quiz",
+    "quizzes",
+    "cbt",
+    "computer based test"
    ],
-   "answer": "I'm based in Lagos, Nigeria.",
-   "links": []
-  },
-  {
-   "id": "education",
-   "keywords": [
-    "study",
-    "studying",
-    "school",
-    "university",
-    "unilag",
-    "degree",
-    "education",
-    "student",
-    "course",
-    "where did you study",
-    "where do you study"
+   "answer": "With ClueQuest you write your questions once, then run them as a practice link, a live game or a timed computer-based test.",
+   "audio": [
+    "/voice/cluequest.m4a"
    ],
-   "answer": "I'm studying Metallurgical and Materials Engineering at the University of Lagos, and building software alongside it.",
-   "links": []
+   "links": [
+    [
+     "ClueQuest case file",
+     "/work/cluequest"
+    ]
+   ]
   },
   {
    "id": "avenza",
    "keywords": [
     "avenza",
     "voice banking",
-    "bank",
     "banking",
     "fingerprint",
-    "webauthn",
-    "audit log",
-    "transfer"
+    "best project",
+    "proudest",
+    "proud",
+    "favourite project",
+    "favorite project",
+    "flagship"
    ],
-   "answer": "Avenza is voice banking you can trust. You speak a transfer, approve it with your fingerprint, and every action is written to a hash-chained audit log. It has 415 tests and a Flutterwave v4 payments adapter, and it is in development. I built it with Team Forte, with Fakorode Henry and Adeyemi Muiz.",
+   "answer": "Avenza is one of the projects I'm proudest of. It is voice banking you can trust. You speak a transfer and approve it with your fingerprint. I built it alongside my team, Team Forte.",
+   "audio": [
+    "/voice/avenza.m4a"
+   ],
    "links": [
     [
      "Avenza case file",
      "/work/avenza"
-    ]
-   ]
-  },
-  {
-   "id": "fintech",
-   "keywords": [
-    "fintech",
-    "finance",
-    "financial",
-    "money and trust",
-    "banking products"
-   ],
-   "answer": "Money and trust are the thread in my fintech work. Avenza is voice banking approved by fingerprint, with 415 tests. Kampus Trade holds payments in escrow on an append-only ledger. I also integrate Flutterwave, Paystack, Nomba and Squad.",
-   "links": [
-    [
-     "Work",
-     "/work"
     ]
    ]
   },
@@ -126,73 +112,40 @@
     "beta",
     "traders",
     "informal",
-    "market",
     "business manager",
     "yoruba",
     "hausa",
-    "igbo",
-    "languages"
+    "igbo"
    ],
-   "answer": "Beta is a voice-first business manager for Nigerian informal traders. It works in four languages, it is live, and it has run a pilot with ten traders. It is built with React, Express, PostgreSQL and Modal.",
+   "answer": "Beta is a voice-first business manager for Nigerian informal traders. You say a sale, confirm it, and it is recorded. It works in Nigerian English, Yoruba, Hausa and Igbo.",
+   "audio": [
+    "/voice/beta.m4a"
+   ],
    "links": [
     [
-     "Beta",
+     "Beta case file",
      "/work/beta"
     ]
    ]
   },
   {
-   "id": "kampus",
+   "id": "kampus-trade",
    "keywords": [
     "kampus",
+    "kampus trade",
+    "campus trade",
     "campus",
     "marketplace",
-    "escrow",
-    "ledger",
-    "kampus trade",
-    "campus plug"
+    "escrow"
    ],
-   "answer": "Kampus Trade is a campus marketplace where payments are held in escrow on an append-only ledger. It has 19 database migrations, runs as a Next.js progressive web app on a FastAPI backend, and it is live.",
+   "answer": "Kampus Trade is a campus marketplace where students buy and sell safely.",
+   "audio": [
+    "/voice/kampus-trade.m4a"
+   ],
    "links": [
     [
-     "Kampus Trade",
+     "Kampus Trade case file",
      "/work/kampus-trade"
-    ]
-   ]
-  },
-  {
-   "id": "voxcare",
-   "keywords": [
-    "voxcare",
-    "deaf",
-    "speech-impaired",
-    "speech impaired",
-    "health",
-    "healthcare",
-    "amsul"
-   ],
-   "answer": "VoxCare is a health-tech product for healthcare access for Deaf and speech-impaired people. I was the backend and AI engineer on a team of five, it is live, and it placed in the top five at the AMSUL Ideathon.",
-   "links": [
-    [
-     "VoxCare",
-     "/work/voxcare"
-    ]
-   ]
-  },
-  {
-   "id": "classence",
-   "keywords": [
-    "classence",
-    "exam",
-    "adaptive",
-    "rescue quest",
-    "exam prep"
-   ],
-   "answer": "Classence is an adaptive exam-prep platform. I founded it under Yabvil.",
-   "links": [
-    [
-     "Classence",
-     "/work/classence"
     ]
    ]
   },
@@ -202,34 +155,702 @@
     "vera",
     "fraud",
     "veltrix",
-    "identity",
-    "trust"
+    "thrive",
+    "thrive-in-tech"
    ],
-   "answer": "VERA is a fraud-detection project from Team Veltrix. It earned 3rd place at Thrive-In-Tech 6.0 and the Digital Identity and Trust Excellence Award from QoreID on 21 August 2026.",
+   "answer": "VERA detects fraud rings by analysing how accounts connect, then acts on the result through real payment infrastructure. My team, Veltrix, took third place with it at Thrive-In-Tech.",
+   "audio": [
+    "/voice/vera.m4a"
+   ],
    "links": [
     [
-     "VERA",
+     "VERA case file",
      "/work/vera"
     ]
    ]
   },
   {
+   "id": "voxcare",
+   "keywords": [
+    "voxcare",
+    "vox care",
+    "deaf",
+    "speech impaired",
+    "speech-impaired",
+    "healthcare",
+    "health"
+   ],
+   "answer": "VoxCare helps deaf and speech-impaired patients. They tap where it hurts, pick a picture, and VoxCare says it out loud. I was the back-end and AI engineer.",
+   "audio": [
+    "/voice/voxcare.m4a"
+   ],
+   "links": [
+    [
+     "VoxCare case file",
+     "/work/voxcare"
+    ]
+   ]
+  },
+  {
+   "id": "soilguard",
+   "keywords": [
+    "soilguard",
+    "soil guard",
+    "soil",
+    "irrigation",
+    "sensors"
+   ],
+   "answer": "SoilGuard uses sensors in the field and AI to predict soil failure, protecting crops and buried irrigation systems.",
+   "audio": [
+    "/voice/soilguard.m4a"
+   ],
+   "links": [
+    [
+     "SoilGuard case file",
+     "/work/soilguard"
+    ]
+   ]
+  },
+  {
+   "id": "agronova",
+   "keywords": [
+    "agronova",
+    "agro nova",
+    "farming",
+    "farm",
+    "agriculture",
+    "pest"
+   ],
+   "answer": "AgroNova is a farming intelligence platform with AI pest detection, weather forecasting and yield analytics.",
+   "audio": [
+    "/voice/agronova.m4a"
+   ],
+   "links": [
+    [
+     "AgroNova case file",
+     "/work/agronova"
+    ]
+   ]
+  },
+  {
+   "id": "voiceiq",
+   "keywords": [
+    "voiceiq",
+    "voice iq",
+    "churn",
+    "customer leaving"
+   ],
+   "answer": "VoiceIQ turns voice, WhatsApp and SMS conversations into warnings that a customer will leave, and suggests what to do next.",
+   "audio": [
+    "/voice/voiceiq.m4a"
+   ],
+   "links": [
+    [
+     "VoiceIQ case file",
+     "/work/voiceiq"
+    ]
+   ]
+  },
+  {
+   "id": "trustbridge",
+   "keywords": [
+    "trustbridge",
+    "trust bridge",
+    "personal data",
+    "data privacy",
+    "privacy"
+   ],
+   "answer": "TrustBridge lets people see and control how companies use their personal data.",
+   "audio": [
+    "/voice/trustbridge.m4a"
+   ],
+   "links": [
+    [
+     "TrustBridge case file",
+     "/work/trustbridge"
+    ]
+   ]
+  },
+  {
+   "id": "traxs",
+   "keywords": [
+    "traxs",
+    "tracks",
+    "trax",
+    "bus",
+    "buses",
+    "ussd",
+    "transport"
+   ],
+   "answer": "Traxs shows bus networks in real time, with route analytics and a driver simulation that works over USSD.",
+   "audio": [
+    "/voice/traxs.m4a"
+   ],
+   "links": [
+    [
+     "Traxs case file",
+     "/work/traxs"
+    ]
+   ]
+  },
+  {
+   "id": "swift-settle",
+   "keywords": [
+    "swift settle",
+    "swiftsettle",
+    "settlement",
+    "credit score",
+    "nomba"
+   ],
+   "answer": "Swift Settle tracks earnings in real time, settles instantly and builds a credit score from behaviour using Nomba's payment system.",
+   "audio": [
+    "/voice/swift-settle.m4a"
+   ],
+   "links": [
+    [
+     "Swift Settle case file",
+     "/work/swift-settle"
+    ]
+   ]
+  },
+  {
+   "id": "rentstack",
+   "keywords": [
+    "rentstack",
+    "rent stack",
+    "rent",
+    "tenant",
+    "landlord"
+   ],
+   "answer": "RentStack gives every tenant a dedicated bank account, so rent transfers are matched to the right person and period automatically.",
+   "audio": [
+    "/voice/rentstack.m4a"
+   ],
+   "links": [
+    [
+     "RentStack case file",
+     "/work/rentstack"
+    ]
+   ]
+  },
+  {
+   "id": "persona",
+   "keywords": [
+    "persona",
+    "recommendation",
+    "review history",
+    "simulate reviews"
+   ],
+   "answer": "Persona builds a psychological profile from someone's review history, then uses it to simulate reviews and make recommendations.",
+   "audio": [
+    "/voice/persona.m4a"
+   ],
+   "links": [
+    [
+     "Persona case file",
+     "/work/persona"
+    ]
+   ]
+  },
+  {
+   "id": "why-software",
+   "keywords": [
+    "why software",
+    "why tech",
+    "why coding",
+    "why programming",
+    "why switch",
+    "metallurgy software",
+    "why not engineering"
+   ],
+   "answer": "Engineering taught me to think about how things fail. Software lets me apply that thinking to systems people use every day. And I can build, ship and see the result quickly. That's why my work centres on money, identity and trust, where failures matter.",
+   "audio": [
+    "/voice/why-software.m4a"
+   ],
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "how-started",
+   "keywords": [
+    "how did you start",
+    "started",
+    "get started",
+    "begin",
+    "began",
+    "your journey",
+    "your story",
+    "get into tech"
+   ],
+   "answer": "I started building in 2022 and learnt by shipping things. First came interfaces in React, then back-ends, then mobile apps, then AI. Hackathons pushed me to finish products under pressure, and nine wins later, that habit is the core of how I work.",
+   "audio": [
+    "/voice/how-started.m4a"
+   ],
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "goals",
+   "keywords": [
+    "goals",
+    "goal",
+    "future",
+    "next few years",
+    "five years",
+    "ambition",
+    "plans",
+    "vision",
+    "dream"
+   ],
+   "answer": "I want to grow Yabvil, as well as Classence, into products people rely on, and become a senior AI and back-end engineer. I am especially interested in building voice and fintech AI for Africa, where better tools for how people actually speak and pay can have a very big impact.",
+   "audio": [
+    "/voice/goals.m4a"
+   ],
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "graduate",
+   "keywords": [
+    "graduate",
+    "graduating",
+    "graduation",
+    "finish school",
+    "what level",
+    "which level",
+    "final year"
+   ],
+   "answer": "I graduate in 2029.",
+   "audio": [
+    "/voice/graduate.m4a"
+   ],
+   "links": []
+  },
+  {
+   "id": "education",
+   "keywords": [
+    "study",
+    "studying",
+    "studied",
+    "school",
+    "university",
+    "unilag",
+    "degree",
+    "education",
+    "course",
+    "courses",
+    "learn",
+    "learnt",
+    "learned",
+    "training"
+   ],
+   "answer": "I study Metallurgical and Materials Engineering at the University of Lagos. For software, I studied with Frontend Masters, now master.dev. I learnt Python at NitHub, and covered software engineering, data structures, algorithms and system design at HatchDev. I have also taken courses on Coursera, freeCodeCamp and Scrimba.",
+   "audio": [
+    "/voice/education.m4a"
+   ],
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "remote",
+   "keywords": [
+    "remote",
+    "remotely",
+    "relocate",
+    "relocation",
+    "work from home",
+    "onsite",
+    "on-site",
+    "hybrid",
+    "move abroad"
+   ],
+   "answer": "Yes to remote work. I am not looking to relocate right now because I am still studying, but I am happy to work with teams anywhere, remotely.",
+   "audio": [
+    "/voice/remote.m4a"
+   ],
+   "links": [
+    [
+     "Email me",
+     "mailto:yabvil25@gmail.com"
+    ],
+    [
+     "WhatsApp",
+     "https://wa.me/message/2LCRAVINZ3PNI1"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "why-hire",
+   "keywords": [
+    "why hire",
+    "why should we hire",
+    "why should i hire",
+    "why should we pick",
+    "why you",
+    "what makes you different",
+    "stand out",
+    "strengths",
+    "strength"
+   ],
+   "answer": "I do not just write code. I have founded a company, led developers, and shipped products that people use. I enjoy taking a problem from an idea to a working solution.",
+   "audio": [
+    "/voice/why-hire.m4a"
+   ],
+   "links": [
+    [
+     "View work",
+     "/work"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "mentor",
+   "keywords": [
+    "mentor",
+    "mentorship",
+    "mentoring",
+    "teach",
+    "teaching",
+    "tutor",
+    "coach",
+    "guide me"
+   ],
+   "answer": "Yes. I am the technical lead at The Mastermind Network, where I build starter templates so student teams can launch prototype apps quickly for hackathons. At Yabvil, I coordinate volunteer developers, and I started out as a front-end tutor at Real Awesome.",
+   "audio": [
+    "/voice/mentor.m4a"
+   ],
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "winning-advice",
+   "keywords": [
+    "advice",
+    "secret",
+    "secrets",
+    "tips",
+    "tip",
+    "how do you win",
+    "how to win",
+    "winning",
+    "winning strategy",
+    "how can i win"
+   ],
+   "answer": "My advice is to understand the problem really well first, then find a good idea and pitch it so your audience can feel why it matters. Do your own critical thinking. AI is a guide, so don't leave the thinking to it.",
+   "audio": [
+    "/voice/winning-advice.m4a"
+   ],
+   "links": [
+    [
+     "Trophy case",
+     "/about/wins"
+    ]
+   ]
+  },
+  {
+   "id": "outside-tech",
+   "keywords": [
+    "outside tech",
+    "hobby",
+    "hobbies",
+    "for fun",
+    "free time",
+    "interests",
+    "football",
+    "sport",
+    "sports",
+    "relax"
+   ],
+   "answer": "I play football and enjoy time with friends.",
+   "audio": [
+    "/voice/outside-tech.m4a"
+   ],
+   "links": []
+  },
+  {
+   "id": "current-work",
+   "keywords": [
+    "working on",
+    "currently",
+    "right now",
+    "current project",
+    "these days",
+    "latest project"
+   ],
+   "answer": "Right now, I am developing Avenza, a voice banking layer that banks can add to their apps, while continuing to build products at Yabvil.",
+   "audio": [
+    "/voice/current-work.m4a"
+   ],
+   "links": [
+    [
+     "Avenza case file",
+     "/work/avenza"
+    ],
+    [
+     "View work",
+     "/work"
+    ]
+   ]
+  },
+  {
+   "id": "how-this-works",
+   "keywords": [
+    "are you ai",
+    "is this ai",
+    "are you a robot",
+    "robot",
+    "are you real",
+    "are you human",
+    "chatgpt",
+    "chatbot",
+    "how does this work",
+    "how this works",
+    "who is answering",
+    "is this your voice",
+    "your voice"
+   ],
+   "answer": "Yes, I am a highly advanced system powered by jollof rice, poor sleep and one phone microphone. Very cutting edge. Please don't try to replicate it.",
+   "audio": [
+    "/voice/how-this-works.m4a"
+   ],
+   "links": []
+  },
+  {
    "id": "yabvil",
    "keywords": [
     "yabvil",
-    "resultcrest",
-    "result crest",
-    "cluequest",
-    "clue quest",
+    "yab view",
     "founder",
+    "founded",
+    "your company",
     "startup",
-    "company"
+    "your products"
    ],
-   "answer": "Yabvil is my company. I'm the founder and technical lead. Its products include Classence, ResultCrest, a multi-school results and report-card platform used by schools, and ClueQuest, a quiz and CBT platform.",
+   "answer": "Yabvil is my company. I founded it and lead the technical side. It is home to Classence, ResultCrest and ClueQuest.",
+   "audio": [
+    "/voice/yabvil.m4a"
+   ],
    "links": [
     [
-     "Work",
+     "View work",
      "/work"
+    ]
+   ]
+  },
+  {
+   "id": "community",
+   "keywords": [
+    "community",
+    "mastermind",
+    "be-mint",
+    "bemint",
+    "leadership",
+    "volunteer",
+    "volunteering",
+    "president"
+   ],
+   "answer": "I lead the tech side of The Mastermind Network, where I built a central system for students to find opportunities. I've also served as President of the Be-Mint Empowerment Program.",
+   "audio": [
+    "/voice/community.m4a"
+   ],
+   "links": [
+    [
+     "Experience",
+     "/about/experience"
+    ]
+   ]
+  },
+  {
+   "id": "collaboration",
+   "keywords": [
+    "collaborate",
+    "collaboration",
+    "work together",
+    "partner",
+    "partnership",
+    "invest",
+    "investment",
+    "investor",
+    "for me",
+    "build for me",
+    "build me",
+    "my idea",
+    "client",
+    "freelance",
+    "your rate",
+    "how much"
+   ],
+   "answer": "I am always glad to hear about good ideas. Send me a message about what you have in mind, whether it's a project, a partnership or an investment.",
+   "audio": [
+    "/voice/collaboration.m4a"
+   ],
+   "links": [
+    [
+     "Email me",
+     "mailto:yabvil25@gmail.com"
+    ],
+    [
+     "WhatsApp",
+     "https://wa.me/message/2LCRAVINZ3PNI1"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "available",
+   "keywords": [
+    "available",
+    "availability",
+    "hire",
+    "hiring",
+    "job",
+    "role",
+    "open to work",
+    "opportunity",
+    "opportunities",
+    "recruit",
+    "internship",
+    "intern",
+    "full time",
+    "full-time",
+    "contract"
+   ],
+   "answer": "Yes, I am open to AI and software engineering roles. Send me a message and tell me about the opportunity.",
+   "audio": [
+    "/voice/available.m4a"
+   ],
+   "links": [
+    [
+     "Email me",
+     "mailto:yabvil25@gmail.com"
+    ],
+    [
+     "WhatsApp",
+     "https://wa.me/message/2LCRAVINZ3PNI1"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "cv",
+   "keywords": [
+    "cv",
+    "resume",
+    "résumé",
+    "curriculum vitae"
+   ],
+   "answer": "You can download my CV right here.",
+   "audio": [],
+   "links": [
+    [
+     "Download CV",
+     "/Abdulwahab_Yusuf_CV.pdf"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "github",
+   "keywords": [
+    "github",
+    "linkedin",
+    "twitter",
+    "socials",
+    "social media",
+    "your code",
+    "source code",
+    "repository",
+    "follow you"
+   ],
+   "answer": "You can find my code on GitHub and connect with me on LinkedIn or X. The links are in the contact section.",
+   "audio": [
+    "/voice/github.m4a"
+   ],
+   "links": [
+    [
+     "GitHub",
+     "https://github.com/yusufwahab"
+    ],
+    [
+     "LinkedIn",
+     "https://www.linkedin.com/in/abdulwahab-yusuf-285703265"
+    ],
+    [
+     "X",
+     "https://x.com/abdulwahab2504"
+    ]
+   ]
+  },
+  {
+   "id": "contact",
+   "keywords": [
+    "contact",
+    "email",
+    "reach",
+    "whatsapp",
+    "phone number",
+    "your number",
+    "message you",
+    "get in touch",
+    "talk to you"
+   ],
+   "answer": "That's one I would love to answer personally. Leave me a message in the contact section, send me an email, or text me on WhatsApp. In the meantime, feel free to ask about my products or my wins.",
+   "audio": [
+    "/voice/contact.m4a"
+   ],
+   "links": [
+    [
+     "Email me",
+     "mailto:yabvil25@gmail.com"
+    ],
+    [
+     "WhatsApp",
+     "https://wa.me/message/2LCRAVINZ3PNI1"
+    ],
+    [
+     "Leave a message",
+     "/contact"
     ]
    ]
   },
@@ -244,244 +865,28 @@
     "hackathon",
     "hackathons",
     "prize",
+    "prizes",
     "achievement",
     "achievements",
-    "trophy"
-   ],
-   "answer": "I'm a nine-time hackathon winner. The latest are second runner-up at the AI Startup Challenge 2026 and a Thematic Award at Next Horizon 2026, both with Avenza, and third place at Thrive-In-Tech 6.0 with VERA.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "aisc",
-   "keywords": [
+    "trophy",
+    "competition",
+    "pitch",
     "ai startup challenge",
-    "ai-i-nigeria",
-    "flutterwave",
-    "runner-up",
-    "runner up",
-    "forte"
-   ],
-   "answer": "At the AI Startup Challenge 2026 on 8 December, Team Forte took second runner-up with Avenza. It was organised by AI-i-Nigeria and sponsored by Flutterwave.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "nexthorizon",
-   "keywords": [
     "next horizon",
-    "thematic",
-    "open innovation",
-    "116"
-   ],
-   "answer": "Avenza won a Thematic Award in Open Innovation at the Next Horizon Hackathon on 28 and 29 November 2026. It was one of seven teams awarded from 116 entries.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "thrive",
-   "keywords": [
-    "thrive",
-    "thrive-in-tech",
-    "qoreid",
-    "third place",
-    "3rd place"
-   ],
-   "answer": "At Thrive-In-Tech 6.0 on 21 August 2026, Team Veltrix took third place and the Digital Identity and Trust Excellence Award from QoreID.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "pidec",
-   "keywords": [
     "pidec",
-    "nexus",
-    "interdepartmental",
-    "engineering competition"
-   ],
-   "answer": "At PIDEC 1.0, the Prototype Interdepartmental Engineering Competition, Team Nexus took second runner-up on 28 August 2026.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "allon",
-   "keywords": [
     "all on",
-    "allon",
-    "technical lead",
-    "watt warriors",
-    "renewable",
-    "energy"
-   ],
-   "answer": "I won Best Technical Lead at the All On @10 Hackathon, a renewable energy hackathon, with Team Watt Warriors.",
-   "links": [
-    [
-     "Trophy case",
-     "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "otherwins",
-   "keywords": [
     "ai4telco",
-    "telco",
-    "microsoft",
     "zecathon",
-    "zenith",
-    "amsul",
-    "dare",
-    "access youth",
-    "tech forge",
-    "finalist",
-    "semi-finalist"
+    "amsul"
    ],
-   "answer": "I also won AI4Telco at Microsoft AI Skills Week, was a top 20 finalist at Zecathon, placed in the top five at the AMSUL Ideathon, was a semi-finalist at the DARE Nigeria Innovation Challenge, and pitched as a top 10 finalist at Access Youth Tech Forge.",
+   "answer": "I have won several hackathons and competition awards, and each one taught me something about building on that project. The stories and photos are on my Wins page.",
+   "audio": [
+    "/voice/wins.m4a"
+   ],
    "links": [
     [
      "Trophy case",
      "/about/wins"
-    ]
-   ]
-  },
-  {
-   "id": "stack",
-   "keywords": [
-    "stack",
-    "technologies",
-    "tech stack",
-    "tools",
-    "languages",
-    "frameworks",
-    "what do you use"
-   ],
-   "answer": "My stack spans seven layers and 63 tools. On the front end I use React, Next.js and TypeScript. On the back end, FastAPI, Python, Node.js and Express. For mobile, React Native and Expo. For data and AI, PostgreSQL, Redis, Modal and speech models. And AWS, Vercel and Supabase for cloud.",
-   "links": [
-    [
-     "Stack",
-     "/about/stack"
-    ]
-   ]
-  },
-  {
-   "id": "frontend",
-   "keywords": [
-    "frontend",
-    "front end",
-    "react",
-    "next",
-    "typescript",
-    "tailwind",
-    "web",
-    "website"
-   ],
-   "answer": "On the front end I build with React, Next.js, TypeScript, Vite, Tailwind CSS, TanStack Query and Framer Motion.",
-   "links": [
-    [
-     "Stack",
-     "/about/stack"
-    ]
-   ]
-  },
-  {
-   "id": "backend",
-   "keywords": [
-    "backend",
-    "back end",
-    "fastapi",
-    "python",
-    "node",
-    "express",
-    "api",
-    "server",
-    "database",
-    "postgres",
-    "postgresql"
-   ],
-   "answer": "On the back end I use Python with FastAPI, Node.js with Express, SQLAlchemy, Alembic and Pydantic, with PostgreSQL, MongoDB and Redis for data.",
-   "links": [
-    [
-     "Stack",
-     "/about/stack"
-    ]
-   ]
-  },
-  {
-   "id": "mobile",
-   "keywords": [
-    "mobile",
-    "react native",
-    "expo",
-    "flutter",
-    "android",
-    "ios",
-    "phone app"
-   ],
-   "answer": "I build mobile apps with React Native and Expo, and I also work with Flutter. I built three React Native apps for the GafGas LPG delivery platform.",
-   "links": [
-    [
-     "Stack",
-     "/about/stack"
-    ]
-   ]
-  },
-  {
-   "id": "ai",
-   "keywords": [
-    "ai",
-    "artificial intelligence",
-    "machine learning",
-    "model",
-    "models",
-    "voice",
-    "speech",
-    "llm",
-    "whisper"
-   ],
-   "answer": "AI is built into my products: speech models for Nigerian languages in Beta, voice approval and fraud detection in Avenza and VERA, and healthcare access for Deaf and speech-impaired people in VoxCare. I serve models with Modal and use Amazon Bedrock and Groq.",
-   "links": [
-    [
-     "Work",
-     "/work"
-    ]
-   ]
-  },
-  {
-   "id": "payments",
-   "keywords": [
-    "payment",
-    "payments",
-    "flutterwave",
-    "paystack",
-    "nomba",
-    "squad",
-    "money"
-   ],
-   "answer": "I integrate payments with Flutterwave, Paystack, Nomba and Squad. Avenza uses a Flutterwave v4 adapter and Kampus Trade uses a Paystack adapter.",
-   "links": [
-    [
-     "Stack",
-     "/about/stack"
     ]
    ]
   },
@@ -492,59 +897,17 @@
     "worked",
     "work history",
     "career",
-    "roles",
     "jobs",
-    "history"
-   ],
-   "answer": "I'm the founder and technical lead at Yabvil, and technical lead at The Mastermind Network. I built three React Native apps at GafGas, worked as a software developer at Avzdax, freelanced as a frontend developer, and started as a frontend tutor at Real Awesome in 2023.",
-   "links": [
-    [
-     "Experience",
-     "/about/experience"
-    ]
-   ]
-  },
-  {
-   "id": "gafgas",
-   "keywords": [
+    "previous roles",
     "gafgas",
-    "lpg",
-    "gas delivery"
-   ],
-   "answer": "At GafGas in 2026 I built and deployed three React Native apps for an LPG delivery platform, with Flutterwave payments and backend APIs.",
-   "links": [
-    [
-     "Experience",
-     "/about/experience"
-    ]
-   ]
-  },
-  {
-   "id": "mastermind",
-   "keywords": [
-    "mastermind",
-    "community",
-    "network",
-    "templates",
-    "students"
-   ],
-   "answer": "At The Mastermind Network I'm technical lead. I lead the community's mobile and web apps and built a central API so students can share and find tech opportunities.",
-   "links": [
-    [
-     "Experience",
-     "/about/experience"
-    ]
-   ]
-  },
-  {
-   "id": "avzdax",
-   "keywords": [
     "avzdax",
-    "raspberry",
-    "camera",
-    "pi"
+    "real awesome",
+    "where have you worked"
    ],
-   "answer": "At Avzdax I built web apps with React and Node.js, and fixed a live-video freeze on a Raspberry Pi camera device that runs AI models.",
+   "answer": "I am the founder of Yabvil and technical lead at The Mastermind Network. I have also built mobile apps for GafGas, developed web apps for Avzdax, worked as a freelance front-end developer and tutored front-end students.",
+   "audio": [
+    "/voice/experience.m4a"
+   ],
    "links": [
     [
      "Experience",
@@ -553,74 +916,154 @@
    ]
   },
   {
-   "id": "contact",
+   "id": "stack",
    "keywords": [
-    "contact",
-    "email",
-    "reach",
-    "github",
-    "linkedin",
-    "twitter",
-    "x ",
-    "resume",
-    "résumé",
-    "cv",
-    "message"
-   ],
-   "answer": "You can email me at yabvil25@gmail.com, find me on GitHub as yusufwahab, on LinkedIn as Abdulwahab Yusuf, and on X as abdulwahab2504. My résumé is on the Contact page.",
-   "links": [
-    [
-     "Contact",
-     "/contact"
-    ]
-   ]
-  },
-  {
-   "id": "howthis",
-   "keywords": [
-    "how does this work",
-    "this site",
-    "this feature",
-    "ask the site",
-    "who is answering",
-    "are you ai",
-    "chatgpt",
-    "real"
-   ],
-   "answer": "This answer comes from a small backend I built. Your voice is transcribed, then matched to answers I wrote myself, so nothing here is invented.",
-   "links": [
-    [
-     "Lab",
-     "/lab"
-    ]
-   ]
-  },
-  {
-   "id": "what",
-   "keywords": [
-    "specialise",
-    "specialize",
+    "stack",
+    "tech stack",
+    "technologies",
+    "tools",
+    "frameworks",
+    "languages",
+    "what do you use",
     "skills",
-    "full stack",
-    "full-stack",
-    "capabilities",
-    "strengths",
-    "build",
-    "good",
-    "best at",
-    "strong"
+    "frontend",
+    "front end",
+    "backend",
+    "back end",
+    "react",
+    "python",
+    "fastapi",
+    "node",
+    "golang",
+    "mobile",
+    "flutter",
+    "react native",
+    "ai",
+    "machine learning",
+    "payments"
    ],
-   "answer": "I work across the whole stack: scalable backends, web interfaces, mobile apps and AI models. My work leans towards fintech, voice, education and health.",
+   "answer": "I work mainly with React, TypeScript and Next.js on the front end; Python, FastAPI, Node.js and Golang on the back end; and React Native as well as Flutter and Dart for mobile. I also build AI features, especially around voice.",
+   "audio": [
+    "/voice/stack.m4a"
+   ],
    "links": [
-    [
-     "Work",
-     "/work"
-    ],
     [
      "Stack",
      "/about/stack"
     ]
    ]
+  },
+  {
+   "id": "other-projects",
+   "keywords": [
+    "projects",
+    "other projects",
+    "what have you built",
+    "what else",
+    "your work",
+    "portfolio",
+    "fintech",
+    "what do you build",
+    "products built",
+    "apps built"
+   ],
+   "answer": "I have also worked on Beta, a voice-first business manager for traders; Kampus Trade, a campus marketplace; VERA, for fraud detection; and VoxCare, which makes healthcare easier to access for deaf and speech-impaired people. I have built across fintech, voice, education, health, agriculture and data privacy. Ask me about any project by name, or open the Work page to see them all.",
+   "audio": [
+    "/voice/other-projects.m4a",
+    "/voice/other-projects-2.m4a"
+   ],
+   "links": [
+    [
+     "View work",
+     "/work"
+    ]
+   ]
+  },
+  {
+   "id": "who",
+   "keywords": [
+    "who are you",
+    "introduce",
+    "yourself",
+    "about you",
+    "tell me about you",
+    "abdulwahab",
+    "who is",
+    "where are you based",
+    "where do you live",
+    "location",
+    "lagos",
+    "nigeria",
+    "where you from"
+   ],
+   "answer": "I am Abdulwahab Yusuf, an AI software engineer based in Lagos, Nigeria. I have been building software since 2022 across web, mobile and applied AI.",
+   "audio": [
+    "/voice/who.m4a"
+   ],
+   "links": [
+    [
+     "About",
+     "/about"
+    ]
+   ]
+  },
+  {
+   "id": "hello",
+   "keywords": [
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "how are you",
+    "howdy"
+   ],
+   "answer": "Hello, it's good to have you here. Ask me about my products, my wins, my experience, or how to reach me.",
+   "audio": [
+    "/voice/hello.m4a"
+   ],
+   "links": []
+  },
+  {
+   "id": "thanks",
+   "keywords": [
+    "thank",
+    "thanks",
+    "thank you",
+    "bye",
+    "goodbye",
+    "see you",
+    "nice one",
+    "well done"
+   ],
+   "answer": "You're welcome, and thank you for stopping by. I'd love to hear from you.",
+   "audio": [
+    "/voice/thanks.m4a"
+   ],
+   "links": [
+    [
+     "Email me",
+     "mailto:yabvil25@gmail.com"
+    ],
+    [
+     "WhatsApp",
+     "https://wa.me/message/2LCRAVINZ3PNI1"
+    ],
+    [
+     "Leave a message",
+     "/contact"
+    ]
+   ]
+  },
+  {
+   "id": "didnt-catch",
+   "keywords": [],
+   "answer": "Sorry, I didn't quite catch that. Please try again or type your question.",
+   "audio": [
+    "/voice/didnt-catch.m4a"
+   ],
+   "links": []
   }
  ]
 }

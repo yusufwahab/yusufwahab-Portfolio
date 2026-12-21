@@ -1,13 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAsk } from '../hooks/useAsk'
 import Mic from '../components/ui/Mic'
 import LogoTags from '../components/ui/LogoTag'
+import Welcome from '../components/Welcome'
+import * as player from '../lib/player'
 import { projects, statusOf } from '../data/projects'
 import { profile } from '../data/profile'
 
-const PRIVACY = 'Your voice is sent for transcription and is not stored.'
-const CHIPS = ['Show me your fintech work', 'What have you won?', 'Do you build mobile apps?', 'What AI have you built?', 'Are you available?']
+const PRIVACY = 'Voice questions are sent for transcription and are not stored. Typed questions stay in your browser.'
+const CHIPS = ['Who are you?', 'What have you built?', 'What have you won?', 'Why software?', 'Are you available?']
+const SEEN = 'welcomed'
+// The welcome screen is only for visitors who arrive on the home page, never on a direct link elsewhere.
+const LANDED_ON_HOME = window.location.pathname === '/' && !window.location.hash
 const LABEL = { idle: 'Tap to ask', listening: 'Listening…', thinking: 'One moment…', answer: 'Tap to ask' }
 
 const BOARD = [
@@ -26,21 +31,33 @@ const FACTS = [
 ]
 
 function AnswerPanel({ ask }) {
-  const { result, muted, toggleMute, reset } = ask
+  const { result, muted, playing, replay, toggleMute, reset } = ask
   return (
     <div className="flex max-w-[620px] flex-col gap-2.5 rounded-[10px] border border-l-[3px] border-[var(--border)] border-l-[var(--amber)] bg-[var(--panel)] px-[18px] py-4">
       {result.transcript && <p className="mono text-[11.5px] tracking-[0.12em] text-[var(--muted)] uppercase">You asked · “{result.transcript}”</p>}
       <p className="text-[17px] leading-normal">{result.answer}</p>
       {result.links?.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {result.links.map((l) => (
-            <Link key={l.href} to={l.href} className="chip amber">
-              {l.label} →
-            </Link>
-          ))}
+          {result.links.map((l) =>
+            // Pages of this site use the router; files, email and other sites are plain links.
+            l.href.startsWith('/') && !l.href.endsWith('.pdf') ? (
+              <Link key={l.href} to={l.href} className="chip amber">
+                {l.label} →
+              </Link>
+            ) : (
+              <a key={l.href} href={l.href} className="chip amber" target="_blank" rel="noreferrer">
+                {l.label} →
+              </a>
+            )
+          )}
         </div>
       )}
       <div className="flex gap-4 text-sm">
+        {result.audio?.length > 0 && (
+          <button type="button" className="link min-h-8" onClick={replay}>
+            {playing ? 'Stop' : 'Play answer'}
+          </button>
+        )}
         <button type="button" className="link min-h-8" onClick={reset}>
           Ask another
         </button>
@@ -58,6 +75,23 @@ export default function Home() {
   const button = useRef(null)
   const { hash } = useLocation()
   const listening = ask.state === 'listening'
+  const [welcome, setWelcome] = useState(() => LANDED_ON_HOME && !localStorage.getItem(SEEN))
+  const [question, setQuestion] = useState('')
+
+  const closeWelcome = () => {
+    localStorage.setItem(SEEN, '1')
+    setWelcome(false)
+  }
+  const askChip = (text) => {
+    player.unlock()
+    ask.chip(text)
+  }
+  const submit = (e) => {
+    e.preventDefault()
+    if (!question.trim()) return
+    askChip(question.trim())
+    setQuestion('')
+  }
 
   // Arriving from "Tap to ask" elsewhere focuses the button. It never records by itself.
   useEffect(() => {
@@ -68,6 +102,20 @@ export default function Home() {
 
   return (
     <div className="wrap">
+      {welcome && (
+        <Welcome
+          questions={CHIPS.slice(0, 3)}
+          onClose={closeWelcome}
+          onAsk={(text) => {
+            closeWelcome()
+            askChip(text)
+          }}
+          onVoice={() => {
+            closeWelcome()
+            ask.tap()
+          }}
+        />
+      )}
       <div className="flex flex-wrap items-stretch gap-12 pt-12 pb-10">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col justify-center gap-5">
           <p className="mono text-[13px] tracking-[0.16em] text-[var(--amber)]">AI SOFTWARE ENGINEER · FULL-STACK · WEB · MOBILE</p>
@@ -105,15 +153,26 @@ export default function Home() {
             {ask.state === 'answer' ? ask.result.answer : ask.state === 'idle' ? '' : LABEL[ask.state]}
           </p>
           {ask.state !== 'answer' && <p className="text-xs text-[var(--muted)]">{PRIVACY}</p>}
-          {ask.chips && (
-            <div className="flex max-w-[620px] flex-wrap gap-2" role="group" aria-label="Questions you can tap">
-              {CHIPS.map((c) => (
-                <button key={c} type="button" className="pick" onClick={() => ask.chip(c)}>
-                  {c}
-                </button>
-              ))}
-            </div>
-          )}
+          <form onSubmit={submit} className="flex max-w-[620px] gap-2">
+            <label htmlFor="question" className="sr-only">
+              Type a question
+            </label>
+            <input id="question" className="field" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Or type your question…" maxLength={300} autoComplete="off" />
+            <button type="submit" className="btn">
+              Ask
+            </button>
+          </form>
+          {ask.chips && <p className="text-sm text-[var(--muted-2)]">The microphone isn’t available. Type your question or tap one below.</p>}
+          <div className="flex max-w-[620px] flex-wrap gap-2" role="group" aria-label="Questions you can tap">
+            {CHIPS.map((c) => (
+              <button key={c} type="button" className="pick" onClick={() => askChip(c)}>
+                {c}
+              </button>
+            ))}
+            <button type="button" className="link min-h-11 px-2 text-sm" onClick={() => setWelcome(true)}>
+              Replay intro
+            </button>
+          </div>
           {ask.state === 'answer' && <AnswerPanel ask={ask} />}
         </div>
 

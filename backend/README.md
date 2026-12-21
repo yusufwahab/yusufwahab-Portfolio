@@ -1,6 +1,11 @@
 # Ask the site: backend
 
-Transcribes a short voice question (Groq Whisper) and answers it from `facts.json`.
+Transcribes a short voice question (Groq Whisper). The site uses the transcript to pick one of the
+recorded answers listed in `facts.json`; typed questions are matched in the browser and never reach
+this service.
+
+Each entry in `facts.json` has its trigger phrases, the caption (`answer`), the recordings in
+`public/voice/` to play, and links. To change an answer, replace the recording and its caption.
 No audio or question is stored or logged.
 
 ## Run locally

@@ -22,7 +22,7 @@ MAX_AUDIO = 1_500_000  # bytes, about 12 seconds of browser audio
 MIN_SCORE = 2.0
 
 DATA = json.loads((Path(__file__).parent / "facts.json").read_text(encoding="utf-8"))
-HINT = "Avenza, Beta, Kampus Trade, VoxCare, Classence, VERA, Yabvil, ResultCrest, ClueQuest, Flutterwave, FastAPI, React Native, Next Horizon, Thrive-In-Tech, Abdulwahab"
+HINT = "Avenza, Beta, Kampus Trade, VoxCare, Classence, VERA, Yabvil, ResultCrest, ClueQuest, SoilGuard, AgroNova, VoiceIQ, TrustBridge, Traxs, Swift Settle, RentStack, Persona, Flutterwave, FastAPI, React Native, Thrive-In-Tech, Abdulwahab"
 
 app = FastAPI(title="Ask the site", docs_url=None, redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED, allow_methods=["GET", "POST"], allow_headers=["*"])
@@ -45,8 +45,12 @@ def limit(request: Request, per_minute=8, per_day=120):
 STOP = set("a an the is are was were do does did you your i me my to of for in on at and or it this that what how can tell about with have has be been from as by".split())
 
 
+def words(s):
+    return re.findall(r"[a-z0-9@+é-]+", s.lower())
+
+
 def toks(s):
-    return [w for w in re.findall(r"[a-z0-9@+-]+", s.lower()) if w not in STOP]
+    return [w for w in words(s) if w not in STOP]
 
 
 def stem(w):
@@ -57,19 +61,24 @@ def best(text):
     if re.fullmatch(r"\s*(who are you|who is this|who am i talking to)\W*", text.lower()):
         f = next(x for x in DATA["facts"] if x["id"] == "who")
         return f["answer"], f["links"]
-    q = " " + " ".join(toks(text)) + " "
+    q = " " + " ".join(words(text)) + " "
     qs = {stem(w) for w in toks(text)}
     top, score = None, 0.0
     for f in DATA["facts"]:
         s = 0.0
+        counted = set()  # "win" and "wins" count once
         for k in f["keywords"]:
+            every = words(k)
             kt = [stem(w) for w in toks(k)]
-            if not kt:
+            # A phrase matches as written. Without that, it may match word by word only if it has two or more meaningful words.
+            phrase = len(every) > 1 and " " + " ".join(every) + " " in q
+            if not phrase and (not kt or (len(every) > 1 and len(kt) < 2) or not all(w in qs for w in kt)):
                 continue
-            if len(kt) > 1 and " " + " ".join(toks(k)) + " " in q:
-                s += 3.0 * len(kt)
-            elif all(w in qs for w in kt):
-                s += 2.0 * len(kt)
+            key = " ".join(kt) or " ".join(every)
+            if key in counted:
+                continue
+            counted.add(key)
+            s += 3.0 * len(every) if phrase else 2.0 * len(kt)
         if s > score:
             top, score = f, s
     if top and score >= MIN_SCORE:

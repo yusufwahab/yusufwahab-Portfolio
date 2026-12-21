@@ -1,30 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import facts from '../../backend/facts.json'
-import { reply } from '../lib/match'
+import { noCatch, reply } from '../lib/match'
+import * as player from '../lib/player'
 
 const API = import.meta.env.VITE_ASK_API_URL?.replace(/\/$/, '')
 const MAX_MS = 8000
 // Problems worth telling the visitor about, instead of falling back.
-const SHOWABLE = [400, 422, 429]
-
-const speech = () => window.speechSynthesis
-
-function speak(text) {
-  if (!speech()) return
-  speech().cancel()
-  const utterance = new SpeechSynthesisUtterance(text)
-  const voice = speech()
-    .getVoices()
-    .find((v) => v.lang.replace('_', '-') === 'en-NG')
-  if (voice) utterance.voice = voice
-  utterance.lang = voice ? 'en-NG' : 'en'
-  speech().speak(utterance)
-}
+const SHOWABLE = [400, 429]
+// The recording held no words.
+const NOTHING_HEARD = 422
 
 async function call(path, init) {
   const res = await fetch(`${API}${path}`, { ...init, signal: AbortSignal.timeout(30000) })
   const body = await res.json().catch(() => ({}))
   if (res.ok) return body
+  if (res.status === NOTHING_HEARD) return { transcript: '' }
   if (SHOWABLE.includes(res.status)) return { answer: body.detail ?? 'Please try again.', links: [] }
   throw new Error(`ask failed: ${res.status}`)
 }
@@ -34,6 +24,7 @@ export function useAsk() {
   const [result, setResult] = useState(null)
   const [chips, setChips] = useState(false)
   const [muted, setMuted] = useState(() => sessionStorage.getItem('ask-muted') === '1')
+  const [playing, setPlaying] = useState(false)
   const mutedRef = useRef(muted)
   const stopRef = useRef(null) // stops the current recording or recognition
   const timer = useRef(null)
@@ -44,7 +35,7 @@ export function useAsk() {
     clearTimeout(timer.current)
     stopRef.current?.()
     stopRef.current = null
-    speech()?.cancel()
+    player.stop()
   }, [])
 
   useEffect(() => cancel, [cancel])
@@ -57,7 +48,7 @@ export function useAsk() {
   const show = useCallback((data) => {
     setResult(data)
     setState('answer')
-    if (!mutedRef.current) speak(data.answer)
+    if (!mutedRef.current) player.play(data.audio, setPlaying)
   }, [])
 
   const unavailable = useCallback(() => {
@@ -65,24 +56,7 @@ export function useAsk() {
     setState('idle')
   }, [])
 
-  const askText = useCallback(
-    async (text, id = run.current) => {
-      setState('thinking')
-      let data
-      try {
-        if (!API) throw new Error('no backend')
-        data = await call('/ask-text', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text }),
-        })
-      } catch {
-        data = reply(facts, text)
-      }
-      if (id === run.current) show({ transcript: text, ...data })
-    },
-    [show]
-  )
+  const askText = useCallback((text) => show(reply(facts, text)), [show])
 
   const recognise = useCallback(
     (id) => {
@@ -93,7 +67,7 @@ export function useAsk() {
       rec.lang = 'en-NG'
       rec.onresult = (e) => {
         heard = true
-        if (id === run.current) askText(e.results[0][0].transcript, id)
+        if (id === run.current) askText(e.results[0][0].transcript)
       }
       rec.onend = () => {
         clearTimeout(timer.current)
@@ -135,7 +109,12 @@ export function useAsk() {
         form.append('audio', blob, blob.type.includes('mp4') ? 'q.mp4' : 'q.webm')
         try {
           const data = await call('/ask', { method: 'POST', body: form })
-          if (id === run.current) show(data)
+          if (id !== run.current) return
+          // The server is used for the transcript; the answer and its recording are chosen here.
+          // A reply without a transcript field is a message to show, such as the rate limit.
+          if (data.transcript) askText(data.transcript)
+          else if (data.answer) show({ audio: [], ...data })
+          else show(noCatch(facts))
         } catch {
           if (id === run.current) recognise(id)
         }
@@ -145,7 +124,7 @@ export function useAsk() {
       timer.current = setTimeout(() => stopRef.current?.(), MAX_MS)
       setState('listening')
     },
-    [recognise, show, unavailable]
+    [askText, recognise, show, unavailable]
   )
 
   const tap = useCallback(() => {
@@ -153,6 +132,8 @@ export function useAsk() {
     if (state === 'thinking') return
     cancel()
     setResult(null)
+    setState('idle') // the old answer is gone; recording starts after the permission check
+    player.unlock()
     if (API && window.MediaRecorder && navigator.mediaDevices?.getUserMedia) record(run.current)
     else recognise(run.current)
   }, [state, cancel, record, recognise])
@@ -160,10 +141,15 @@ export function useAsk() {
   const chip = useCallback(
     (text) => {
       cancel()
-      askText(text, run.current)
+      askText(text)
     },
     [cancel, askText]
   )
+
+  const replay = useCallback(() => {
+    if (playing) player.stop()
+    else player.play(result?.audio, setPlaying)
+  }, [playing, result])
 
   const reset = useCallback(() => {
     cancel()
@@ -176,8 +162,8 @@ export function useAsk() {
     mutedRef.current = next
     setMuted(next)
     sessionStorage.setItem('ask-muted', next ? '1' : '0')
-    if (next) speech()?.cancel()
+    if (next) player.stop()
   }, [])
 
-  return { state, result, chips, muted, tap, chip, reset, toggleMute }
+  return { state, result, chips, muted, playing, tap, chip, reset, replay, toggleMute }
 }
